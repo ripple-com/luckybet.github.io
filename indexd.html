@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FXBET MOB CASH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Outfit', 'Noto Sans Sinhala', sans-serif;
+      background-color: #eef1f5;
+      color: #0f172a;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+    }
+    .btn-deposit-green {
+      background-color: #6b9e2b;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-deposit-green:hover {
+      background-color: #5d8c24;
+    }
+    .btn-deposit-green:active {
+      transform: scale(0.98);
+    }
+    .btn-withdraw-blue {
+      background-color: #2196f3;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-withdraw-blue:hover {
+      background-color: #1987e0;
+    }
+    .btn-withdraw-blue:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="w-full min-h-dvh bg-[#eef1f5] flex justify-center">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="w-full max-w-md min-h-dvh bg-[#eef1f5] flex flex-col justify-center p-5">
+    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+      <div class="text-center space-y-1">
+        <div class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+          FXBET MOB CASH
+        </div>
+        <h1 class="text-xl font-extrabold text-slate-900 pt-1">Agent Login</h1>
+        <p class="text-xs text-slate-500">Enter your authorized agent email and password to continue</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Agent email</label>
+          <input type="text" id="login-user" required placeholder="Agent email address"
+            class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input type="password" id="login-pass" required placeholder="Enter Password"
+            class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
+        </div>
+
+        <div id="login-error" class="hidden text-center text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl py-2.5">
+          Not Found
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm tracking-wide shadow-sm transition">
+          Login
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 text-center space-y-3">
+        <button type="button" onclick="toggleRegisterNotice()" class="text-xs font-semibold text-slate-500 hover:text-blue-600 underline">
+          Register
+        </button>
+
+        <div id="register-notice" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5 text-center">
+          <p class="text-xs font-bold text-slate-800">Contact to Manager</p>
+          <p class="text-[11px] text-slate-500">New agent account registration is handled by the Manager.</p>
+          <button type="button" onclick="contactManagerAction()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            Contact to Manager
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app-screen" class="hidden w-full max-w-md min-h-dvh bg-[#eef1f5] flex flex-col justify-between">
+
+    <div>
+      <!-- Top White Header Bar -->
+      <header class="bg-white px-4 py-3.5 flex items-center justify-between border-b border-slate-200/70 relative">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="toggleMenu()" title="Menu" class="text-slate-800 hover:text-slate-600 text-xl leading-none px-1">
+            ☰
+          </button>
+          <h1 class="text-lg font-bold text-slate-900 tracking-tight">FXBET MOB CASH</h1>
+        </div>
+        <button type="button" onclick="addFloat()" class="text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg">
+          + Top Up
+        </button>
+
+        <div id="top-menu" class="hidden absolute top-14 left-4 z-30 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-1.5 space-y-1">
+          <button type="button" onclick="openCommissionView()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-800 hover:bg-blue-50 hover:text-blue-700 flex items-center justify-between">
+            <span>Mobcash Comition</span>
+            <span class="text-xs text-blue-600">5% / 2%</span>
+          </button>
+          <div class="h-px bg-slate-100 mx-2"></div>
+          <button type="button" onclick="handleLogout()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50 flex items-center justify-between">
+            <span>Logout</span>
+            <span class="text-xs">↪</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MOBCASH COMMISSION VIEW -->
+      <section id="commission-view" class="hidden p-4 space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="closeCommissionView()" class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-lg">
+              ← Back
+            </button>
+            <span class="text-xs font-bold text-slate-500">MOBCASH COMITION</span>
+          </div>
+
+          <div class="rounded-xl bg-[#f4f5f7] border border-slate-200/80 p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-700">
+              Deposit Comition = 5%
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-blue-700">
+              Withdraw Comition = 2%
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-medium text-slate-500">Total Commission Balance</div>
+              <div id="commission-balance" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+                0.00 LKR
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Min Withdrawal: Rs. 10,000</div>
+            </div>
+
+          </div>
+
+          <button type="button" onclick="toggleCommRequestForm()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
+            Comition Withdrowl Request
+          </button>
+
+          <div id="comm-req-box" class="hidden pt-2 border-t border-slate-100 space-y-3">
+            <form id="comm-req-form" onsubmit="submitCommRequest(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Mobcash ID</label>
+                <input type="text" id="comm-mobcash-id" required placeholder="Enter Mobcash ID"
+                  class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">
+                  Commission Amount (Rs. 10,000 or above)
+                </label>
+                <input type="number" id="comm-req-amt" required min="1" step="1" placeholder="10000"
+                  class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-600" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm tracking-wide shadow-sm">
+                Submit Request
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="comm-code-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-amber-300 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-amber-700">Commission Request Submitted</span>
+            <span id="comm-card-amt" class="text-sm font-extrabold text-slate-900">Rs. 10,000</span>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] text-amber-800 font-medium">Mobcash ID: <span id="comm-card-id" class="font-bold">-</span></div>
+              <div id="comm-card-code" class="text-lg font-extrabold tracking-widest text-slate-900 mt-0.5">MC-000000</div>
+            </div>
+            <button type="button" onclick="copyCommCode()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold">
+              Copy ID
+            </button>
+          </div>
+          <p class="text-xs font-semibold text-slate-700 bg-slate-100 rounded-xl p-3 leading-relaxed">
+            ලැබුණු Code එක Manager වෙත යවා withdrawal එක ලබා ගන්න. (අවම withdrawal මුදල Rs. 10,000 හෝ ඊට වැඩි විය යුතුය.)
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">Commission History & Requests</h3>
+          <div id="comm-history-list" class="space-y-2.5 max-h-72 overflow-y-auto text-xs">
+            <div class="text-center py-4 text-slate-400">No commission records yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN DASHBOARD VIEW -->
+      <div id="main-dashboard">
+        <section class="bg-white px-4 pt-3.5 pb-5 rounded-b-3xl shadow-sm space-y-4">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <div>EPOS: <span id="epos-id" class="font-bold text-slate-800">FX-1185658</span></div>
+            <button type="button" onclick="setLimit()" class="font-semibold text-slate-600 hover:text-slate-900">
+              Limit: <span id="limit-val">100,000</span>
+            </button>
+          </div>
+
+          <div class="bg-[#f4f5f7] rounded-2xl p-3.5 space-y-3 border border-slate-200/60">
+            <div class="flex items-center justify-between gap-3">
+              <button type="button" onclick="refreshBalance()" title="Refresh Balance"
+                class="w-12 h-12 rounded-xl bg-[#e4e6eb] hover:bg-[#d8dbe2] active:scale-95 flex items-center justify-center text-slate-700 text-2xl font-bold shrink-0">
+                ↻
+              </button>
+              <div class="text-right">
+                <div id="main-balance" class="text-2xl sm:text-[26px] font-bold text-slate-900 leading-tight">
+                  50,000,00
+                </div>
+                <div class="text-xs font-medium text-slate-500 mt-0.5">
+                  LKR (Mob Cash)
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-slate-300/80 overflow-hidden">
+              <div id="balance-bar" class="h-full bg-[#1d5fa7] rounded-full transition-all duration-300" style="width: 55%;"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-xs font-medium text-slate-500">Address:</div>
+            <div class="text-sm font-bold text-slate-900">FXBET MOB CASH Official Agent Portal</div>
+          </div>
+        </section>
+
+        <div class="px-4 pt-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3.5">
+            <button type="button" onclick="openForm('deposit')" class="btn-deposit-green rounded-xl py-4 px-3 flex items-center justify-center gap-2.5 text-white font-semibold text-sm shadow-sm">
+              <span class="text-lg">💳↑</span>
+              <span>Deposit</span>
+            </button>
+
+            <button type="button" onclick="openForm('withdraw')" class="btn-withdraw-blue rounded-xl py-4 px-3 flex items-center justify-center gap-2.5 text-white font-semibold text-sm shadow-sm">
+              <span class="text-lg">💳↓</span>
+              <span>Withdraw</span>
+            </button>
+          </div>
+
+          <!-- Deposit / Withdraw Form Card -->
+          <div id="action-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h2 id="panel-title" class="text-sm font-bold text-slate-900">Deposit</h2>
+              <button type="button" onclick="closeForm()" class="text-xs font-semibold text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+
+            <!-- Deposit Form -->
+            <form id="form-deposit" onsubmit="submitDeposit(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Registered Player User ID (10 Digits)</label>
+                <input type="text" id="dep-uid" required placeholder="Enter Registered User ID"
+                  class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#6b9e2b]" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Deposit Amount (LKR) • +5% Comition</label>
+                <input type="number" id="dep-amt" required min="10" step="10" placeholder="1000"
+                  class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#6b9e2b]" />
+              </div>
+
+              <!-- Validation Error / Status Box -->
+              <div id="dep-feedback" class="hidden rounded-xl p-3 text-xs font-bold"></div>
+
+              <button type="submit" id="dep-submit-btn" class="w-full btn-deposit-green py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white">
+                Deposit (- Balance / +5% Comition)
+              </button>
+            </form>
+
+            <!-- Withdraw Form -->
+            <form id="form-withdraw" onsubmit="submitWithdraw(event)" class="hidden space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Withdrawal Code</label>
+                <input type="text" id="wd-code" required placeholder="Enter Withdrawal Code"
+                  class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-bold uppercase text-slate-900 focus:outline-none focus:border-[#2196f3]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">User ID</label>
+                  <input type="text" id="wd-uid" required placeholder="User ID"
+                    class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#2196f3]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">Amount (LKR) • +2% Com</label>
+                  <input type="number" id="wd-amt" required min="10" step="10" placeholder="1000"
+                    class="w-full rounded-xl bg-[#f8fafc] border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#2196f3]" />
+                </div>
+              </div>
+              <button type="submit" class="w-full btn-withdraw-blue py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white">
+                Withdraw (+ Balance / +2% Comition)
+              </button>
+            </form>
+          </div>
+
+          <!-- Transactions Bar -->
+          <button type="button" onclick="toggleHistory()" class="w-full bg-white rounded-xl py-3.5 px-4 flex items-center justify-between text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 active:scale-[0.99] transition">
+            <span class="flex items-center gap-3">
+              <span class="text-slate-600 text-base">⇄</span>
+              <span>Transactions</span>
+            </span>
+            <span id="tx-count" class="text-xs font-bold text-slate-500">0</span>
+          </button>
+
+          <div id="history-panel" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 space-y-2 max-h-60 overflow-y-auto">
+            <div id="history-items" class="space-y-2 text-xs">
+              <div class="text-center py-4 text-slate-400">No transactions yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-6 px-4 py-3 text-center text-xs text-slate-500">
+      FXBET MOB CASH • <span id="status-note" class="font-semibold text-slate-700">Ready</span>
+    </footer>
+
+  </div>
+
+  <!-- Firebase Firestore Module for Registered ID Verification & Deposit -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBRgFWPwZuxR4IT1rWciEyz4aZ-8CeE6E",
+      authDomain: "luckybet-ce14b.firebaseapp.com",
+      projectId: "luckybet-ce14b",
+      storageBucket: "luckybet-ce14b.firebasestorage.app",
+      messagingSenderId: "196934113642",
+      appId: "1:196934113642:web:0013306a4a6e3a0e622d13",
+      measurementId: "G-9F4ETC064M"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const functions = getFunctions(app, 'asia-south1');
+    const callWallet = async (name, data = {}) => (await httpsCallable(functions, name)(data)).data;
+    await setPersistence(auth, browserLocalPersistence);
+    let authorizedAgent = null;
+    window.isAgentAuthorized = () => !!authorizedAgent && !!auth.currentUser;
+    window.agentSignOut = () => signOut(auth);
+
+    // Agent wallet operations are callable-only. The browser never writes balances.
+    const makeRequestId = () => (crypto.randomUUID ? crypto.randomUUID() : `req_${Date.now()}_${Math.random().toString(36).slice(2)}`);
+    window.processRegisteredUserDeposit = async function (userId, amount) {
+      if (!auth.currentUser || !authorizedAgent) throw new Error('Agent authentication required.');
+      const cleanId = String(userId).trim();
+      if (!/^\d{10}$/.test(cleanId) || !Number.isFinite(amount) || amount <= 0) throw new Error('Invalid Profile ID or amount.');
+      return await callWallet('agentDepositPlayer', { profileId: cleanId, amountPaisa: Math.round(amount * 100), requestId: makeRequestId() });
+    };
+    window.processPlayerWithdrawal = async function (code, userId, amount) {
+      if (!auth.currentUser || !authorizedAgent) throw new Error('Agent authentication required.');
+      return await callWallet('agentPayWithdrawal', { code: String(code).trim().toUpperCase(), profileId: String(userId).trim(), amountPaisa: Math.round(Number(amount) * 100) });
+    };
+    window.requestAgentCommissionWithdrawal = async function (mobcashId, amount) {
+      if (!auth.currentUser || !authorizedAgent) throw new Error('Agent authentication required.');
+      return await callWallet('agentRequestCommissionWithdrawal', { mobcashId, amountPaisa: Math.round(Number(amount) * 100), requestId: makeRequestId() });
+    };
+    window.topUpAgentFloat = async function (amount) {
+      if (!auth.currentUser || !authorizedAgent) throw new Error('Agent authentication required.');
+      return await callWallet('adminTopUpAgentFloat', { agentUid: auth.currentUser.uid, amountPaisa: Math.round(Number(amount) * 100), requestId: makeRequestId() });
+    };
+    window.refreshAgentDashboard = async function () {
+      if (!auth.currentUser || !authorizedAgent) return;
+      const data = await callWallet('agentGetDashboard', {});
+      window.setAgentState?.(data);
+    };
+
+    window.handleLogin = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+      const err = document.getElementById('login-error');
+      try {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        const agentSnap = await getDoc(doc(db, 'agents', credential.user.uid));
+        if (!agentSnap.exists() || agentSnap.data()?.active !== true) {
+          await signOut(auth);
+          throw new Error('This Firebase account is not an authorized active agent.');
+        }
+        authorizedAgent = credential.user.uid;
+        err.classList.add('hidden'); e.target.reset(); checkAuth();
+        await window.refreshAgentDashboard();
+      } catch (error) {
+        err.textContent = error.message || 'Authentication failed.';
+        err.classList.remove('hidden');
+      }
+    };
+    onAuthStateChanged(auth, async user => {
+      if (!user) { authorizedAgent = null; checkAuth(); return; }
+      try {
+        const snap = await getDoc(doc(db, 'agents', user.uid));
+        authorizedAgent = snap.exists() && snap.data()?.active === true ? user.uid : null;
+        if (!authorizedAgent) await signOut(auth);
+      } catch (e) { console.error(e); authorizedAgent = null; }
+      checkAuth();
+      if (authorizedAgent) { try { await window.refreshAgentDashboard(); } catch (e) { console.error(e); } }
+    });
+  </script>
+
+  <script>
+    const STORAGE_KEY = 'fxbet_mobcash_login_v6';
+    const AUTH_KEY = 'fxbet_mobcash_logged_in_v6';
+
+    // Display cache only. The authoritative balances and transaction history come from Cloud Functions.
+    let state = { balance: 0, commissionBalance: 0, limit: 100000, history: [], commHistory: [] };
+
+    function save() { render(); }
+    window.setAgentState = function(data) {
+      state.balance = Number(data.floatBalancePaisa || 0) / 100;
+      state.commissionBalance = Number(data.commissionBalancePaisa || 0) / 100;
+      state.history = Array.isArray(data.history) ? data.history : [];
+      state.commHistory = Array.isArray(data.commHistory) ? data.commHistory : [];
+      render();
+    };
+
+    function checkAuth() {
+      const loggedIn = !!window.isAgentAuthorized?.();
+      document.getElementById('login-screen').classList.toggle('hidden', loggedIn);
+      document.getElementById('app-screen').classList.toggle('hidden', !loggedIn);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const errEl = document.getElementById('login-error');
+
+      errEl.textContent = 'Use your authorized Firebase agent email and password.';
+      errEl.classList.remove('hidden');
+    }
+
+    function toggleRegisterNotice() {
+      document.getElementById('register-notice').classList.toggle('hidden');
+    }
+
+    function contactManagerAction() {
+      alert('Contact to Manager: Please contact your FXBET MOB CASH Manager to register an account.');
+    }
+
+    function handleLogout() {
+      document.getElementById('top-menu').classList.add('hidden');
+      closeCommissionView();
+      closeForm();
+      window.agentSignOut?.().catch(console.error);
+      authorizedAgent = null;
+      checkAuth();
+    }
+
+    function formatCommaSpace(num) {
+      const fixed = Number(num).toFixed(2);
+      const [intPart, decPart] = fixed.split('.');
+      const spacedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `${spacedInt},${decPart}`;
+    }
+
+    function toggleMenu() {
+      document.getElementById('top-menu').classList.toggle('hidden');
+    }
+
+    function openCommissionView() {
+      document.getElementById('top-menu').classList.add('hidden');
+      document.getElementById('main-dashboard').classList.add('hidden');
+      document.getElementById('commission-view').classList.remove('hidden');
+      render();
+    }
+
+    function closeCommissionView() {
+      document.getElementById('commission-view').classList.add('hidden');
+      document.getElementById('main-dashboard').classList.remove('hidden');
+    }
+
+    function toggleCommRequestForm() {
+      document.getElementById('comm-req-box').classList.toggle('hidden');
+    }
+
+    function addTestCommission() {
+      alert('Test commission credit කිරීම අක්‍රියයි. Commission ලැබෙන්නේ server එකෙන් තහවුරු කළ Deposit/Withdrawal වලින් පමණයි.');
+    }
+
+    function openForm(mode) {
+      document.getElementById('top-menu').classList.add('hidden');
+      const isDep = mode === 'deposit';
+      document.getElementById('action-panel').classList.remove('hidden');
+      document.getElementById('panel-title').textContent = isDep
+        ? 'FXBET MOB CASH — Deposit (5% Comition)'
+        : 'FXBET MOB CASH — Withdraw (2% Comition)';
+      document.getElementById('form-deposit').classList.toggle('hidden', !isDep);
+      document.getElementById('form-withdraw').classList.toggle('hidden', isDep);
+      const fb = document.getElementById('dep-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function closeForm() {
+      document.getElementById('action-panel').classList.add('hidden');
+    }
+
+    function toggleHistory() {
+      document.getElementById('history-panel').classList.toggle('hidden');
+    }
+
+    async function addFloat() {
+      const val = prompt('Manager-authorized float top-up amount (LKR):', '10000');
+      const num = Number(val);
+      if (!Number.isSafeInteger(num) || num <= 0) return;
+      try {
+        await window.topUpAgentFloat(num);
+        await window.refreshAgentDashboard();
+        document.getElementById('status-note').textContent = `+${num.toLocaleString()} LKR float credited`;
+      } catch (error) {
+        alert(error.message || 'Float top-up failed. Only an administrator can fund agent float.');
+      }
+    }
+
+    function setLimit() {
+      const val = prompt('Set Limit (LKR):', String(state.limit));
+      const num = Number(val);
+      if (!num || num <= 0) return;
+      state.limit = num;
+      save();
+    }
+
+    async function refreshBalance() {
+      try { await window.refreshAgentDashboard(); }
+      catch (error) { alert(error.message || 'Could not refresh balance.'); }
+      alert('Mob Cash Balance: ' + formatCommaSpace(state.balance) + ' LKR');
+    }
+
+    function showDepositFeedback(msg, isError = true) {
+      const fb = document.getElementById('dep-feedback');
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.className = 'rounded-xl p-3 text-xs font-bold ' +
+        (isError
+          ? 'bg-rose-50 text-rose-700 border border-rose-200'
+          : 'bg-emerald-50 text-emerald-700 border border-emerald-200');
+      fb.classList.remove('hidden');
+    }
+
+    // Deposit -> Register වූ ID එකක්ද කියලා බලා Balance එක යැවීම
+    async function submitDeposit(e) {
+      e.preventDefault();
+      const userId = document.getElementById('dep-uid').value.trim();
+      const amount = Number(document.getElementById('dep-amt').value);
+      const btn = document.getElementById('dep-submit-btn');
+      if (!/^\d{10}$/.test(userId) || !Number.isSafeInteger(amount) || amount < 10) {
+        showDepositFeedback('නිවැරදි Player ID සහ LKR මුදලක් ඇතුළත් කරන්න.', true); return;
+      }
+      btn.disabled = true; btn.textContent = 'Processing securely...';
+      try {
+        const res = await window.processRegisteredUserDeposit(userId, amount);
+        await window.refreshAgentDashboard();
+        const commEarned = Math.round(amount * 500) / 10000;
+        const tx = { id: 'DEP', type: 'Deposit', sign: '-', userId, code: '-', amount, commEarned, time: new Date().toLocaleTimeString() };
+        window.dispatchEvent(new CustomEvent('fxbetMobCashTransaction', { detail: tx }));
+        e.target.reset();
+        document.getElementById('status-note').textContent = `Deposit -${amount.toLocaleString()} | +${commEarned.toLocaleString()} Com`;
+        showDepositFeedback(`Deposit සාර්ථකයි! Player ${userId} ගිණුමට ${amount.toLocaleString()} LKR බැර විය.`, false);
+      } catch (err) {
+        showDepositFeedback(err.message || 'Deposit failed. Please try again.', true);
+      } finally { btn.disabled = false; btn.textContent = 'Deposit (- Balance / +5% Comition)'; }
+    }
+
+    async function submitWithdraw(e) {
+      e.preventDefault();
+      const code = document.getElementById('wd-code').value.trim().toUpperCase();
+      const userId = document.getElementById('wd-uid').value.trim();
+      const amount = Number(document.getElementById('wd-amt').value);
+      if (!/^WD-\d{6}$/.test(code) || !/^\d{10}$/.test(userId) || !Number.isSafeInteger(amount) || amount < 500) {
+        alert('නිවැරදි Withdrawal Code, Player ID සහ මුදල ඇතුළත් කරන්න.'); return;
+      }
+      const submit = e.submitter || document.querySelector('#form-withdraw button[type="submit"]');
+      if (submit) { submit.disabled = true; submit.textContent = 'Verifying code...'; }
+      try {
+        await window.processPlayerWithdrawal(code, userId, amount);
+        await window.refreshAgentDashboard();
+        e.target.reset();
+        document.getElementById('status-note').textContent = `Withdrawal +${amount.toLocaleString()} LKR credited to agent float`;
+        alert(`Withdrawal සාර්ථකයි. ${amount.toLocaleString()} LKR ගෙවීම server එකෙන් තහවුරු කළා.`);
+      } catch (error) { alert(error.message || 'Withdrawal verification failed.'); }
+      finally { if (submit) { submit.disabled = false; submit.textContent = 'Withdraw (+ Balance / +2% Comition)'; } }
+    }
+
+    async function submitCommRequest(e) {
+      e.preventDefault();
+      const mobcashId = document.getElementById('comm-mobcash-id').value.trim();
+      const reqAmount = Number(document.getElementById('comm-req-amt').value);
+      if (!mobcashId || !Number.isSafeInteger(reqAmount) || reqAmount < 10000) {
+        alert('Mobcash ID සහ අවම Rs. 10,000 commission amount එක ඇතුළත් කරන්න.'); return;
+      }
+      try {
+        const result = await window.requestAgentCommissionWithdrawal(mobcashId, reqAmount);
+        document.getElementById('comm-card-amt').textContent = `Rs. ${reqAmount.toLocaleString()}`;
+        document.getElementById('comm-card-id').textContent = mobcashId;
+        document.getElementById('comm-card-code').textContent = result.requestId;
+        document.getElementById('comm-code-card').classList.remove('hidden');
+        await window.refreshAgentDashboard();
+        e.target.reset();
+        alert(`Commission withdrawal request submitted. Request ID: ${result.requestId}`);
+      } catch (error) { alert(error.message || 'Commission request failed.'); }
+    }
+
+    function copyCommCode() {
+      const code = document.getElementById('comm-card-code').textContent.trim();
+      navigator.clipboard.writeText(code);
+      alert('Code copied: ' + code);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function render() {
+      document.getElementById('main-balance').textContent = formatCommaSpace(state.balance);
+      document.getElementById('commission-balance').textContent = formatCommaSpace(state.commissionBalance);
+      document.getElementById('limit-val').textContent = Number(state.limit).toLocaleString();
+      document.getElementById('tx-count').textContent = String(state.history.length);
+
+      const pct = Math.max(6, Math.min(100, (state.balance / Math.max(1, state.limit)) * 100));
+      document.getElementById('balance-bar').style.width = pct + '%';
+
+      const list = document.getElementById('history-items');
+      if (!state.history.length) {
+        list.innerHTML = '<div class="text-center py-4 text-slate-400">No transactions yet.</div>';
+      } else {
+        list.innerHTML = state.history.map(item => `
+          <div class="rounded-xl bg-[#f8fafc] border border-slate-200/70 p-3 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-slate-900">
+                ${escapeHtml(item.type)} • ID: ${escapeHtml(item.userId)}
+              </div>
+              <div class="text-[11px] text-slate-500">
+                ${item.code !== '-' ? 'Code: ' + escapeHtml(item.code) + ' • ' : ''}Com: +${item.commEarned.toLocaleString()} LKR • ${item.time}
+              </div>
+            </div>
+            <div class="font-extrabold ${item.sign === '-' ? 'text-rose-600' : 'text-emerald-600'}">
+              ${item.sign}${item.amount.toLocaleString()} LKR
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const commList = document.getElementById('comm-history-list');
+      if (!state.commHistory.length) {
+        commList.innerHTML = '<div class="text-center py-4 text-slate-400">No commission records yet.</div>';
+      } else {
+        commList.innerHTML = state.commHistory.map(c => {
+          if (c.isRequestCard) {
+            return `
+              <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-amber-900">Request ID: ${escapeHtml(c.code)}</span>
+                  <span class="font-extrabold text-slate-900">Rs. ${Number(c.amount).toLocaleString()}</span>
+                </div>
+                <div class="text-[11px] text-slate-700 font-semibold">
+                  Mobcash ID: ${escapeHtml(c.mobcashId)} • ${c.time}
+                </div>
+                <div class="text-[11px] text-amber-800 font-medium">
+                  ලැබුණු Code එක Manager වෙත යවා withdrawal එක ලබා ගන්න.
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="rounded-xl bg-[#f8fafc] border border-slate-200/70 p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">${escapeHtml(c.title)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(c.sub)}</div>
+              </div>
+              <div class="font-extrabold shrink-0 ${c.positive ? 'text-emerald-600' : 'text-amber-700'}">
+                ${escapeHtml(c.amountText)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    checkAuth();
+    render();
+  </script>
+</body>
+</html>

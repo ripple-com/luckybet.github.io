@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // Wallet balances and profile mappings are server-write only.
+    match /players/{profileId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create, update, delete: if false;
+      match /walletLedger/{entryId} {
+        allow read: if signedIn() && get(/databases/$(database)/documents/players/$(profileId)).data.uid == request.auth.uid;
+        allow write: if false;
+      }
+      match /wagers/{wagerId} {
+        allow read: if signedIn() && get(/databases/$(database)/documents/players/$(profileId)).data.uid == request.auth.uid;
+        allow write: if false;
+      }
+    }
+    match /userProfiles/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /withdrawalRequests/{requestId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+    match /agents/{agentUid} {
+      allow read: if signedIn() && request.auth.uid == agentUid;
+      allow write: if false;
+    }
+    match /agentTransactions/{transactionId} {
+      allow read: if signedIn() && resource.data.agentUid == request.auth.uid;
+      allow write: if false;
+    }
+    match /agentCommissionRequests/{requestId} {
+      allow read: if signedIn() && resource.data.agentUid == request.auth.uid;
+      allow write: if false;
+    }
+    // IMPORTANT: merge existing application rules for all other collections before deployment.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
