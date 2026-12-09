@@ -2601,26 +2601,11 @@
     <script>
         const DEFAULT_STARTING_BALANCE = 0.00;
         let currentRegTab = 'oneclick'; window.currentRegTab = currentRegTab;
-        let currentUser = null;
-        let applyingServerBalance = false;
-        window.setCurrentUserFromFirebase = (user) => {
-            currentUser = user;
-            window.currentUser = user;
-            if (user && !Object.getOwnPropertyDescriptor(user, 'balance')?.get) {
-                let serverBalance = Number(user.balance) || 0;
-                Object.defineProperty(user, 'balance', {
-                    configurable: true, enumerable: true,
-                    get: () => serverBalance,
-                    set: value => { if (applyingServerBalance && Number.isFinite(Number(value)) && Number(value) >= 0) serverBalance = Number(value); }
-                });
-            }
-        };
+        let currentUser = null; window.setCurrentUserFromFirebase = (user) => { currentUser = user; window.currentUser = user; };
         window.applyRemotePlayerBalance = (balance, profileId) => {
             if (!currentUser || String(currentUser.id) !== String(profileId)) return;
-            applyingServerBalance = true;
             currentUser.balance = Number(balance);
-            applyingServerBalance = false;
-            localStorage.setItem('smbet_gw_user', JSON.stringify({ ...currentUser, balance: Number(balance) }));
+            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
             updateBalancesUI();
         };
         let myAviatorHistory = JSON.parse(localStorage.getItem('smbet_my_aviator_history')) || [];
@@ -2788,16 +2773,11 @@
         }
 
         function loadWithdrawalsList() {
-            const saved = JSON.parse(localStorage.getItem(getWithdrawalsStorageKey())) || [];
-            // Remove legacy client-generated codes from older versions; only server codes in memory are valid.
-            return Array.isArray(saved) ? saved.map(({ code, ...rest }) => rest) : [];
+            return JSON.parse(localStorage.getItem(getWithdrawalsStorageKey())) || [];
         }
 
-        const withdrawalCodeCache = Object.create(null);
         function saveWithdrawalsList(list) {
-            // Keep one-time bearer codes in memory only; persist request metadata, never the code.
-            const safeList = list.map(({ code, ...rest }) => rest);
-            localStorage.setItem(getWithdrawalsStorageKey(), JSON.stringify(safeList));
+            localStorage.setItem(getWithdrawalsStorageKey(), JSON.stringify(list));
         }
 
         function isPersonalProfileCompleted() {
@@ -2843,42 +2823,58 @@
             if (inp) inp.value = val;
         }
 
-        async function handleWithdrawalSubmit(e) {
+        function handleWithdrawalSubmit(e) {
             e.preventDefault();
-            if (!currentUser) { navigateTo('register'); return; }
-            if (!isPersonalProfileCompleted()) { showNotFoundCard('Complete your personal profile before requesting withdrawal.'); return; }
-            const amt = Number(document.getElementById('wd-amount').value);
+            if (!currentUser) {
+                navigateTo('register');
+                return;
+            }
+
+            const amt = parseFloat(document.getElementById('wd-amount').value);
             const city = document.getElementById('wd-city').value.trim();
             const agent = document.getElementById('wd-agent').value.trim();
-            const submitBtn = e.submitter || document.querySelector('#withdraw-form button[type="submit"]');
-            if (!Number.isFinite(amt) || amt < 500 || !Number.isSafeInteger(Math.round(amt * 100))) {
-                showNotFoundCard('Minimum withdrawal is 500 LKR'); return;
+
+            if (isNaN(amt) || amt < 500) {
+                showNotFoundCard('Minimum withdrawal is 500 LKR');
+                return;
             }
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting securely...'; }
-            try {
-                const requestId = (crypto.randomUUID ? crypto.randomUUID() : `wd_${Date.now()}_${Math.random().toString(36).slice(2)}`);
-                const result = await window.requestSecureWithdrawal({
-                    requestId, amountPaisa: Math.round(amt * 100), city, agent
-                });
-                const now = new Date();
-                const newReq = {
-                    id: result.requestId,
-                    amount: amt,
-                    date: `${now.toLocaleDateString('en-GB')} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
-                    city, agent, status: 'PENDING', code: result.withdrawalCode
-                };
-                withdrawalCodeCache[newReq.id] = newReq.code;
-                const list = loadWithdrawalsList();
-                list.unshift(newReq);
-                saveWithdrawalsList(list);
-                renderWithdrawalRequestsUI();
+            if (parseFloat(currentUser.balance) < amt) {
+                showNotFoundCard('Insufficient balance for withdrawal');
+                return;
+            }
+
+            const profileCompleted = isPersonalProfileCompleted();
+            const now = new Date();
+            const dateStr = `${now.toLocaleDateString('en-GB')} ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+            const code = profileCompleted
+                ? 'WD-' + Math.floor(100000 + Math.random() * 900000)
+                : null;
+
+            const list = loadWithdrawalsList();
+            const newReq = {
+                id: 'REQ' + Date.now().toString().slice(-6),
+                amount: parseFloat(amt.toFixed(2)),
+                date: dateStr,
+                city: city || 'Colombo',
+                agent: agent || 'Agent Kasun — Colombo & West',
+                status: profileCompleted ? 'PENDING' : 'REJECTED',
+                rejectReason: profileCompleted ? '' : 'Personal Profile Incomplete (First & Last Name required)',
+                code: code
+            };
+
+            if (profileCompleted) {
+                currentUser.balance = parseFloat((parseFloat(currentUser.balance) - amt).toFixed(2));
+                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
                 updateBalancesUI();
-                document.getElementById('wd-amount').value = '';
-                openWithdrawCodeSuccessModal(newReq);
-            } catch (error) {
-                showNotFoundCard(error?.message || 'Withdrawal request failed. Please try again.');
-            } finally {
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Withdrawal Request'; }
+            }
+
+            list.unshift(newReq);
+            saveWithdrawalsList(list);
+            renderWithdrawalRequestsUI();
+            document.getElementById('wd-amount').value = '';
+
+            if (!profileCompleted) {
+                openRejectedRequestModal(newReq);
             }
         }
 
@@ -2952,7 +2948,6 @@
             const list = loadWithdrawalsList();
             const req = list.find(item => item.id === reqId);
             if (!req) return;
-            req.code = withdrawalCodeCache[reqId] || null;
 
             if (!isPersonalProfileCompleted() || req.status === 'REJECTED') {
                 openRejectedRequestModal(req);
@@ -2960,9 +2955,10 @@
             }
 
             if (!req.code) {
-                showNotFoundCard('This one-time code is no longer available on this device. Contact support before requesting another withdrawal.');
-                return;
+                req.code = 'WD-' + Math.floor(100000 + Math.random() * 900000);
+                saveWithdrawalsList(list);
             }
+
             openWithdrawCodeSuccessModal(req);
         }
 
@@ -3408,9 +3404,11 @@
         }
 
         function enterApp(user, useTransition = true) {
-            window.setCurrentUserFromFirebase?.(user);
             currentUser = user;
-            localStorage.setItem('smbet_gw_user', JSON.stringify({ uid: user.uid, id: user.id, profileId: user.profileId, email: user.email || '', phone: user.phone || '', displayName: user.displayName || '' }));
+            if (typeof currentUser.balance !== 'number') {
+                currentUser.balance = parseFloat(currentUser.balance) || DEFAULT_STARTING_BALANCE;
+            }
+            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
             document.getElementById('header-auth-btns').classList.add('hidden');
             document.getElementById('header-user-info').classList.remove('hidden');
             updateBalancesUI();
@@ -3420,7 +3418,6 @@
         }
 
         function logout() {
-            window.disconnectPlayerWallet?.();
             if (window.logoutFirebase) window.logoutFirebase().catch(console.error);
             currentUser = null;
             stopAviatorLoops();
@@ -5085,22 +5082,6 @@
             }
             document.getElementById('aviator-history-modal').classList.remove('hidden');
         }
-
-        // REAL-MONEY SAFETY GATE: the included browser games generate outcomes locally.
-        // They are not provider games and must not debit/credit the wallet.
-        function showProviderUnavailable() {
-            showNotFoundCard('Real-money play is disabled until a licensed game provider is connected.');
-        }
-        window.placeSportsBet = showProviderUnavailable;
-        window.openMiniGame = showProviderUnavailable;
-        window.openAviatorGame = showProviderUnavailable;
-        window.playMiniGameRound = showProviderUnavailable;
-        window.playUnderOver7Round = showProviderUnavailable;
-        window.handlePlinkoPlayClick = showProviderUnavailable;
-        window.handleAofMainButton = showProviderUnavailable;
-        window.handleAofTileClick = showProviderUnavailable;
-        window.handleCrashSlotClick = showProviderUnavailable;
-        window.handleAviatorAction = showProviderUnavailable;
     </script>
 
     <div id="security-recaptcha"></div>
@@ -5115,9 +5096,8 @@
         updateProfile, signOut
       } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
       import {
-        getFirestore, doc, onSnapshot
+        getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, serverTimestamp, runTransaction, collection, query, where, limit
       } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-      import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
 
       const firebaseConfig = {
         apiKey: "AIzaSyCBRgFWPwZuxR4IT1rWciEyz4aZ-8CeE6E",
@@ -5132,34 +5112,46 @@
       const firebaseApp = initializeApp(firebaseConfig);
       const auth = getAuth(firebaseApp);
       const db = getFirestore(firebaseApp);
-      const functions = getFunctions(firebaseApp, 'asia-south1');
-      const callWallet = async (name, data = {}) => (await httpsCallable(functions, name)(data)).data;
       window.smbetFirebaseAuth = auth;
 
-      // Read-only wallet listener. All wallet writes are performed by Cloud Functions.
+      // Shared wallet bridge: indexd.html credits players/{10-digit Profile ID}.
+      // Create that same player record at registration/login and listen for agent deposits.
       let playerWalletUnsubscribe = null;
-      window.disconnectPlayerWallet = function () {
-        if (playerWalletUnsubscribe) { playerWalletUnsubscribe(); playerWalletUnsubscribe = null; }
-      };
       window.connectPlayerWallet = async function (account) {
-        if (!account?.id || !account?.uid) return;
-        if (playerWalletUnsubscribe) { playerWalletUnsubscribe(); playerWalletUnsubscribe = null; }
+        if (!account?.id) return;
+        if (playerWalletUnsubscribe) {
+          playerWalletUnsubscribe();
+          playerWalletUnsubscribe = null;
+        }
         const playerRef = doc(db, 'players', String(account.id));
-        playerWalletUnsubscribe = onSnapshot(playerRef, snap => {
-          if (!snap.exists()) return;
-          const data = snap.data() || {};
-          const balance = Number.isSafeInteger(data.balancePaisa)
-            ? data.balancePaisa / 100
-            : Number(data.balance || 0);
-          if (Number.isFinite(balance) && balance >= 0) window.applyRemotePlayerBalance?.(balance, String(account.id));
-        }, error => {
-          console.error('Player wallet sync error:', error);
+        try {
+          const existing = await getDoc(playerRef);
+          if (!existing.exists()) {
+            await setDoc(playerRef, {
+              profileId: String(account.id),
+              uid: account.uid || '',
+              registered: true,
+              balance: Number(account.balance) || 0,
+              createdAt: serverTimestamp()
+            });
+          } else if (existing.data()?.registered !== true) {
+            await updateDoc(playerRef, { registered: true, uid: account.uid || '' });
+          }
+          playerWalletUnsubscribe = onSnapshot(playerRef, snap => {
+            if (!snap.exists()) return;
+            const remoteBalance = Number(snap.data()?.balance);
+            if (!Number.isFinite(remoteBalance)) return;
+            window.applyRemotePlayerBalance?.(remoteBalance, String(account.id));
+          }, error => console.error('Player wallet sync error:', error));
+        } catch (error) {
+          console.error('Could not connect player wallet:', error);
           const box = document.getElementById('reg-auth-message');
-          if (box) { box.textContent = 'Wallet could not be loaded. Please sign in again.'; box.classList.remove('hidden'); }
-        });
+          if (box) {
+            box.textContent = 'Wallet connection failed. Please refresh and sign in again.';
+            box.classList.remove('hidden');
+          }
+        }
       };
-      window.requestSecureWithdrawal = async function (payload) { return await callWallet('requestWithdrawal', payload); };
-
       await setPersistence(auth, browserLocalPersistence);
       window.currentLoginTab = 'oneclick';
 
@@ -5196,12 +5188,43 @@
         return messages[code] || error?.message || 'Something went wrong. Please try again.';
       }
 
-      // Profile allocation is server-side; the browser never writes userProfiles/players.
+      // Unique 10-digit Profile ID allocation. A Firestore transaction reserves
+      // the ID and stores a UID->Profile ID mapping, so IDs remain stable on all devices.
       async function getPublicProfileId(uid) {
-        const result = await callWallet('ensurePlayerProfile', {});
-        const id = String(result?.profileId || '');
-        if (!/^\d{10}$/.test(id)) throw new Error('Could not initialize your secure player profile.');
-        return id;
+        const mappingRef = doc(db, 'userProfiles', uid);
+        const mapped = await getDoc(mappingRef);
+        if (mapped.exists()) {
+          const id = String(mapped.data()?.profileId || '');
+          if (/^\d{10}$/.test(id)) return id;
+          throw new Error('Invalid Profile ID mapping. Contact support.');
+        }
+        // Migrate accounts created by the previous UID-hash implementation.
+        const oldPlayerQuery = query(collection(db, 'players'), where('uid', '==', uid), limit(1));
+        const oldPlayerMatch = await getDocs(oldPlayerQuery);
+        if (!oldPlayerMatch.empty) {
+          const oldId = oldPlayerMatch.docs[0].id;
+          if (/^\d{10}$/.test(oldId)) {
+            await setDoc(mappingRef, { profileId: oldId, uid, migratedAt: serverTimestamp() });
+            return oldId;
+          }
+        }
+        for (let attempt = 0; attempt < 15; attempt++) {
+          const random = new Uint32Array(2);
+          crypto.getRandomValues(random);
+          const candidate = (1000000000n + ((BigInt(random[0]) * 4294967296n + BigInt(random[1])) % 9000000000n)).toString();
+          const playerRef = doc(db, 'players', candidate);
+          const allocated = await runTransaction(db, async tx => {
+            const mapSnap = await tx.get(mappingRef);
+            if (mapSnap.exists()) return String(mapSnap.data()?.profileId || '');
+            const playerSnap = await tx.get(playerRef);
+            if (playerSnap.exists()) return null;
+            tx.set(playerRef, { profileId: candidate, uid, registered: true, balance: 0, createdAt: serverTimestamp() });
+            tx.set(mappingRef, { profileId: candidate, uid, createdAt: serverTimestamp() });
+            return candidate;
+          });
+          if (allocated && /^\d{10}$/.test(allocated)) return allocated;
+        }
+        throw new Error('Could not allocate a unique Profile ID. Please try again.');
       }
 
       async function finishSignIn(user) {
