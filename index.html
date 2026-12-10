@@ -326,7 +326,7 @@
         #captcha-keeper{transform-box:fill-box;transform-origin:50% 82%;transition:transform .18s cubic-bezier(.2,.7,.2,1)}
         #captcha-keeper.keeper-goal-dive{animation:keeperDive 720ms cubic-bezier(.18,.72,.25,1) both}
         #captcha-keeper.keeper-goal-celebrate{animation:keeperGoalCelebrate 900ms cubic-bezier(.2,.8,.25,1) both}
-        @keyframes keeperDive{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(calc(var(--keeper-dive-x, 58px)*.24),-8px) rotate(calc(var(--keeper-dive-rot, 30deg)*.25))}48%{transform:translate(var(--keeper-dive-x, 58px),-20px) rotate(var(--keeper-dive-rot, 30deg))}68%{transform:translate(calc(var(--keeper-dive-x, 58px)*1.1),-7px) rotate(calc(var(--keeper-dive-rot, 30deg)*1.12))}100%{transform:translate(0,0) rotate(0)}}
+        @keyframes keeperDive{0%{transform:translate(0,0) rotate(0)}18%{transform:translate(14px,-8px) rotate(8deg)}48%{transform:translate(58px,-20px) rotate(30deg)}68%{transform:translate(64px,-7px) rotate(34deg)}100%{transform:translate(0,0) rotate(0)}}
         @keyframes keeperGoalCelebrate{0%{transform:translateY(0) rotate(0)}16%{transform:translateY(-26px) rotate(-9deg)}34%{transform:translateY(0) rotate(7deg)}52%{transform:translateY(-18px) rotate(-6deg)}72%{transform:translateY(0) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
         #captcha-goal-flash{opacity:0;transform-box:fill-box;transform-origin:center}
         #captcha-goal-flash.goal-flash{animation:goalFlash 700ms ease-out both}
@@ -2324,7 +2324,7 @@
     <div class="goal-captcha-heading">
       <div>
         <h3 id="captcha-title">Confirm you're not a robot</h3>
-        <p>Guide the ball into the glowing target</p>
+        <p>Drag the slider left or right to score a goal</p>
       </div>
       <button type="button" aria-label="Close verification" onclick="closeCaptchaModal()"><i class="fas fa-times"></i></button>
     </div>
@@ -2435,7 +2435,7 @@
       <div class="goal-captcha-thumb" id="slider-thumb"><i class="fas fa-arrows-alt-h"></i></div>
       <div class="goal-captcha-chevron right">› › › › › › › › › › ›</div>
     </div>
-    <p id="captcha-feedback" class="goal-captcha-feedback" aria-live="polite" role="status">Drag the slider to line up your shot.</p>
+    <p id="captcha-feedback" class="goal-captcha-feedback" aria-live="polite"></p>
   </div>
 </div>
 <!-- ==================== REGISTRATION SUCCESS MODAL ==================== -->
@@ -3225,13 +3225,7 @@
         function openGoalCaptcha(action) {
             captchaSuccessAction = typeof action === 'function' ? action : null;
             // Keep the target away from the posts and vary both height and side on every new attempt.
-            setCaptchaTarget(112 + Math.random() * 286, 126 + Math.random() * 78);
-            const keeper = document.getElementById('captcha-keeper');
-            if (keeper) {
-                const diveLeft = captchaTarget.x < 180;
-                keeper.style.setProperty('--keeper-dive-x', diveLeft ? '-64px' : '64px');
-                keeper.style.setProperty('--keeper-dive-rot', diveLeft ? '-34deg' : '34deg');
-            }
+            setCaptchaTarget(220 + Math.random() * 144, 151 + Math.random() * 59);
             const slider = document.getElementById('captcha-slider');
             const thumb = document.getElementById('slider-thumb');
             const feedback = document.getElementById('captcha-feedback');
@@ -3248,7 +3242,6 @@
             moveBall(0);
             if (feedback) feedback.textContent = 'New target! Read the keeper, aim carefully, then release to shoot.';
             document.getElementById('captcha-modal')?.classList.remove('hidden');
-            requestAnimationFrame(() => slider?.focus({ preventScroll: true }));
         }
         function openCaptchaModal(e) {
             e.preventDefault();
@@ -3262,16 +3255,13 @@
             document.getElementById('captcha-modal')?.classList.add('hidden');
             captchaSuccessAction = null;
         }
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && !document.getElementById('captcha-modal')?.classList.contains('hidden')) closeCaptchaModal();
-        });
         function getCaptchaBallPosition(val) {
             const value = Math.max(0, Math.min(100, Number(val) || 0));
             // The ball follows a shallow airborne arc from the foreground into
             // the centre of the goal. The exact centre is reached at slider 52.
             const t = value / 52;
             const start = { x: 430, y: 237 };
-            const control = { x: start.x + (target.x - start.x) * 0.48, y: 104 + (target.y - 150) * 0.12 };
+            const control = { x: 355, y: 112 };
             const target = captchaTarget;
             if (t <= 1) {
                 const u = 1 - t;
