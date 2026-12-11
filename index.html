@@ -1772,119 +1772,34 @@
 </div>
 <button class="sm-lime-btn text-white text-sm font-bold px-4 py-2 rounded-lg shadow" onclick="openDepositNoticeModal()">Deposit</button>
 </div>
-<div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-<div class="flex items-center space-x-3">
-<i class="fas fa-sun text-amber-500 text-lg w-5 text-center" id="theme-mode-icon"></i>
-<div>
-<p class="text-sm font-extrabold text-slate-800">Theme Mode</p>
-<p class="text-xs text-slate-500 font-semibold" id="theme-mode-label">Light Mode Active</p>
+<div class="px-4 pt-5 pb-3 bg-[#f3f6fb]">
+<div class="flex items-center justify-between mb-4">
+<div><p class="text-[11px] font-extrabold tracking-[0.18em] text-[#6b7d95] uppercase">Account</p><h2 class="text-xl font-black text-[#0b223d] mt-1">My Account</h2></div>
+<div class="w-10 h-10 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-[#144374]"><i class="fas fa-th-large"></i></div>
 </div>
-</div>
-<div class="bg-slate-200 p-1 rounded-full flex items-center space-x-1 text-xs font-extrabold">
-<button class="px-3 py-1 rounded-full bg-[#144374] text-white transition" id="btn-theme-light" onclick="setThemeMode('light')">
-<i class="fas fa-sun mr-1"></i>Light
-                </button>
-<button class="px-3 py-1 rounded-full text-slate-700 transition" id="btn-theme-dark" onclick="setThemeMode('dark')">
-<i class="fas fa-moon mr-1"></i>Dark
-                </button>
-</div>
-</div>
-<div class="px-4 py-2.5 bg-slate-100 border-y border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-            MY ACCOUNT
-        </div>
-<div class="divide-y divide-slate-100 text-sm font-medium text-slate-800">
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="openAviatorHistoryModal()">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-history"></i></span>
-<span>Bet history</span>
+<div class="grid grid-cols-1 gap-3 pb-5" id="account-menu-items">
+<button type="button" onclick="openPersonalProfileScreen()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-blue-50 text-[#144374] flex items-center justify-center text-lg shrink-0"><i class="fas fa-user"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Personal profile</span><span class="block text-xs text-slate-500 mt-1">Manage your personal details</span></span><span class="w-7 h-7 rounded-full bg-rose-50 text-rose-600 text-xs font-black flex items-center justify-center" id="menu-profile-badge">1</span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="showNotFoundCard('Messages')">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-envelope"></i></span>
-<span>Messages</span>
+<button type="button" onclick="openDepositNoticeModal()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-wallet"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Make a deposit</span><span class="block text-xs text-slate-500 mt-1">Add funds to your account</span></span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="openDepositNoticeModal()">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-download"></i></span>
-<span>Make a deposit</span>
+<button type="button" onclick="openWithdrawScreen()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-money-bill-transfer"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Withdraw funds</span><span class="block text-xs text-slate-500 mt-1">Request a withdrawal</span></span><span class="min-w-7 h-7 px-2 rounded-full bg-blue-50 text-[#144374] text-xs font-black flex items-center justify-center" id="menu-withdraw-badge">0</span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-50 text-left font-bold text-[#0b223d]" onclick="openWithdrawScreen()">
-<span class="flex items-center space-x-3.5">
-<span class="w-6 h-6 rounded-full bg-blue-50 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-upload"></i></span>
-<span>Withdraw funds</span>
-</span>
-<span class="text-[11px] font-extrabold text-[#144374] bg-blue-50 px-2 py-0.5 rounded-full" id="menu-withdraw-badge">0</span>
+<button type="button" onclick="showNotFoundCard('Transaction history')" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-violet-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-exchange-alt"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Transaction history</span><span class="block text-xs text-slate-500 mt-1">View deposits and withdrawals</span></span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="showNotFoundCard('Transaction history')">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-exchange-alt"></i></span>
-<span>Transaction history</span>
+<button type="button" onclick="openAviatorHistoryModal()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-sky-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-history"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Bet history</span><span class="block text-xs text-slate-500 mt-1">Review your recent bets</span></span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="showNotFoundCard('Payment queries')">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-comment-dollar"></i></span>
-<span>Payment queries</span>
+<button type="button" onclick="openSecurityScreen()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-rose-200 active:scale-[0.99] transition text-left">
+<span class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-shield-alt"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-[#142b45]">Security</span><span class="block text-xs text-slate-500 mt-1">Protect your account</span></span><span class="text-[11px] font-extrabold text-[#144374] bg-blue-50 px-2.5 py-1 rounded-full" id="menu-security-score">0/5</span><i class="fas fa-chevron-right text-xs text-slate-400"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="openPersonalProfileScreen()">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-user"></i></span>
-<span class="flex items-center space-x-1.5">
-<span>Personal profile</span>
-<span class="w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-black inline-flex items-center justify-center" id="menu-profile-badge">1</span>
-</span>
+<button type="button" onclick="logout()" class="group w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-rose-100 shadow-sm hover:shadow-md hover:border-rose-300 active:scale-[0.99] transition text-left mt-2">
+<span class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0"><i class="fas fa-sign-out-alt"></i></span><span class="flex-1 min-w-0"><span class="block text-sm font-extrabold text-rose-700">Log out</span><span class="block text-xs text-slate-500 mt-1">Sign out of your account</span></span><i class="fas fa-chevron-right text-xs text-rose-300"></i>
 </button>
-<button class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-50 text-left" onclick="openSecurityScreen()">
-<span class="flex items-center space-x-3.5">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-lock"></i></span>
-<span>Security</span>
-</span>
-<span class="text-xs font-extrabold text-[#144374] bg-blue-50 px-2 py-0.5 rounded-full" id="menu-security-score">1/5</span>
-</button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="showNotFoundCard('Your accounts')">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-dollar-sign"></i></span>
-<span>Your accounts</span>
-</button>
-<button class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-50 text-left" onclick="toggleMenuAccordion('acc-other-panel', 'acc-other-chev')">
-<span class="flex items-center space-x-3.5">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-ellipsis-h"></i></span>
-<span>Other</span>
-</span>
-<i class="fas fa-chevron-down text-xs text-slate-400 transition-transform" id="acc-other-chev"></i>
-</button>
-<div class="hidden px-12 py-2.5 bg-slate-50/70 text-xs text-slate-600 space-y-2" id="acc-other-panel">
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Promo code settings')">• Promo Code Settings</p>
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Bonus preferences')">• Bonus &amp; Cashback Preferences</p>
-</div>
-</div>
-<div class="px-4 py-2.5 bg-slate-100 border-y border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-            EXTRA
-        </div>
-<div class="divide-y divide-slate-100 text-sm font-medium text-slate-800">
-<button class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-50 text-left" onclick="toggleMenuAccordion('extra-other-panel', 'extra-other-chev')">
-<span class="flex items-center space-x-3.5">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-project-diagram"></i></span>
-<span>Other</span>
-</span>
-<i class="fas fa-chevron-down text-xs text-slate-400 transition-transform" id="extra-other-chev"></i>
-</button>
-<div class="hidden px-12 py-2.5 bg-slate-50/70 text-xs text-slate-600 space-y-2" id="extra-other-panel">
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Affiliate program')">• Affiliate &amp; Agent Program</p>
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Mobile app shortcut')">• Mobile App Shortcut</p>
-</div>
-<button class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-blue-50 text-left" onclick="toggleMenuAccordion('extra-info-panel', 'extra-info-chev')">
-<span class="flex items-center space-x-3.5">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-info"></i></span>
-<span>Information</span>
-</span>
-<i class="fas fa-chevron-down text-xs text-slate-400 transition-transform" id="extra-info-chev"></i>
-</button>
-<div class="hidden px-12 py-2.5 bg-slate-50/70 text-xs text-slate-600 space-y-2" id="extra-info-panel">
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Terms &amp; conditions')">• Terms &amp; Conditions</p>
-<p class="cursor-pointer hover:underline" onclick="showNotFoundCard('Responsible gaming')">• Responsible Gaming Policy</p>
-</div>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-blue-50 text-left" onclick="openDepositNoticeModal()">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-[#144374] flex items-center justify-center text-xs"><i class="fas fa-headset"></i></span>
-<span>Customer Support</span>
-</button>
-<button class="w-full px-4 py-3.5 flex items-center space-x-3.5 hover:bg-red-50 text-slate-800 text-left" onclick="logout()">
-<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center text-xs"><i class="fas fa-sign-out-alt"></i></span>
-<span>Log out</span>
-</button>
-</div>
+</div></div>
 </section>
 <!-- ==================== WITHDRAW FUNDS SCREEN ==================== -->
 <section class="hidden w-full bg-[#eef3f8] min-h-screen pb-24" id="screen-withdraw">
