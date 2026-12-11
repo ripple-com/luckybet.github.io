@@ -348,6 +348,18 @@
         @media(prefers-reduced-motion:reduce){#captcha-keeper,.keeper-goal-dive,.keeper-goal-celebrate,#captcha-goal-flash.goal-flash,#captcha-net-ripple.net-hit,#captcha-target-ring,#captcha-crowd-flash.crowd-cheer,#captcha-success-label.show-success{animation:none;transition:none}.keeper-goal-celebrate{transform:translateY(-5px)}}
         @media(max-width:480px){.goal-captcha-card{padding:16px;border-radius:14px}.goal-captcha-heading{margin:10px 0 16px;min-height:58px}.goal-captcha-heading h3{font-size:18px}.goal-captcha-heading p{font-size:16px}.goal-captcha-heading button{top:-12px;font-size:23px}.goal-captcha-slider{margin-top:18px;height:48px}.goal-captcha-thumb{height:46px;width:72px}}
     </style>
+<style>
+.field-caption{display:block;font-size:11px;font-weight:800;color:#718096;margin:0 0 7px 3px;letter-spacing:.02em}
+.profile-field,.profile-readonly,.profile-select{width:100%;min-height:56px;border:1px solid #dce4ed;border-radius:15px;background:#f8fafc;padding:13px 15px;color:#142b45;font-size:14px;font-weight:700;outline:none;transition:.18s}
+.profile-field:focus,.profile-select:focus{border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.10)}
+.profile-field::placeholder{color:#a0aaba;font-weight:600}
+.profile-readonly,.profile-select{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile-readonly i{color:#94a3b8;font-size:12px}
+.profile-select{cursor:pointer;text-align:left}
+.profile-select i{color:#64748b;font-size:11px}
+.profile-option{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid #e7edf4;border-radius:14px;background:#f8fafc;color:#1e293b;font-size:14px;font-weight:700;text-align:left}
+.profile-option:active{background:#eaf2ff;border-color:#93c5fd}
+</style>
 </head>
 <body class="pb-28 select-none text-slate-800">
 <!-- ==================== PAGE TRANSITION ANIMATED LOADER ==================== -->
@@ -2027,121 +2039,56 @@
 </button>
 <h1 class="text-base font-extrabold tracking-wide">Personal profile</h1>
 </div>
-<form class="p-3.5 space-y-3.5" id="personal-profile-form" onsubmit="savePersonalProfile(event)">
-<div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-3">
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between bg-slate-50/60">
-<div>
-<span class="text-[11px] text-slate-400 font-semibold block">Account ID / Username</span>
-<span class="text-sm font-extrabold text-slate-700" id="prof-account-id">Guest</span>
-</div>
-<i class="fas fa-lock text-slate-400 text-xs"></i>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between">
-<div>
-<span class="text-[11px] text-slate-400 font-semibold block">Password</span>
-<span class="text-sm font-bold text-slate-700" id="prof-password-masked">••••••••</span>
-</div>
-<button class="text-[#144374] text-sm" onclick="openSecurityScreen()" type="button">
-<i class="fas fa-pen"></i>
-</button>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between bg-slate-50/60">
-<div>
-<span class="text-[11px] text-slate-400 font-semibold block">Registration date</span>
-<span class="text-sm font-bold text-slate-700" id="prof-reg-date">08/12/2026</span>
-</div>
-<i class="fas fa-lock text-slate-400 text-xs"></i>
-</div>
-</div>
-<div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-3">
-<h2 class="text-sm font-extrabold text-slate-800">Contacts</h2>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between">
-<div class="w-full pr-2">
-<label class="text-[11px] text-slate-400 font-semibold block">Phone number</label>
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-phone" placeholder="+94 7X XXX XXXX" type="tel"/>
-</div>
-<i class="fas fa-pen text-[#144374] text-xs"></i>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between">
-<div class="w-full pr-2">
-<label class="text-[11px] text-slate-400 font-semibold block">E-mail</label>
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-email" placeholder="example@gmail.com" type="email"/>
-</div>
-<i class="fas fa-pen text-[#144374] text-xs"></i>
-</div>
-</div>
-<div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-3">
-<h2 class="text-sm font-extrabold text-slate-800">Personal info</h2>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2.5">
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-lastname" placeholder="Last name" type="text"/>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2.5">
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-firstname" placeholder="First name" type="text"/>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between">
-<div class="w-full">
-<label class="text-[11px] text-slate-400 font-semibold block">Date of birth</label>
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-dob" type="date"/>
-</div>
-<i class="far fa-calendar-alt text-[#144374] text-sm ml-2"></i>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2.5">
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-pob" placeholder="Place of birth" type="text"/>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2">
-<label class="text-[11px] text-slate-400 font-semibold block">Type of document</label>
-<select class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none mt-0.5" id="prof-doctype">
-<option value="">Type of document</option>
-<option value="National ID Card">National ID Card</option>
-<option value="Passport">Passport</option>
-<option value="Driving Licence">Driving Licence</option>
-</select>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2 flex items-center justify-between bg-slate-50/60">
-<div>
-<span class="text-[11px] text-slate-400 font-semibold block">Country</span>
-<span class="text-sm font-bold text-slate-700" id="prof-country">Sri Lanka</span>
-</div>
-<i class="fas fa-lock text-slate-400 text-xs"></i>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2">
-<label class="text-[11px] text-slate-400 font-semibold block">Region</label>
-<select class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none mt-0.5" id="prof-region">
-<option value="">Region</option>
-<option value="Western Province">Western Province</option>
-<option value="Central Province">Central Province</option>
-<option value="Southern Province">Southern Province</option>
-<option value="North Western Province">North Western Province</option>
-</select>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2">
-<label class="text-[11px] text-slate-400 font-semibold block">City</label>
-<select class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none mt-0.5" id="prof-city">
-<option value="">City</option>
-<option value="Colombo">Colombo</option>
-<option value="Kandy">Kandy</option>
-<option value="Galle">Galle</option>
-<option value="Negombo">Negombo</option>
-<option value="Matara">Matara</option>
-<option value="Tangalle">Tangalle</option>
-</select>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2.5">
-<input class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none" id="prof-address" placeholder="Permanent registered address" type="text"/>
-</div>
-<div class="border border-slate-200 rounded-lg px-3.5 py-2">
-<label class="text-[11px] text-slate-400 font-semibold block">Sex</label>
-<select class="w-full text-sm font-semibold text-slate-800 bg-transparent outline-none mt-0.5" id="prof-sex">
-<option value="">Sex</option>
-<option value="Male">Male</option>
-<option value="Female">Female</option>
-</select>
-</div>
-</div>
-<button class="w-full sm-lime-btn text-white font-extrabold py-3.5 rounded-lg shadow-md text-base tracking-wider transition active:scale-[0.99]" type="submit">
-                Save
-            </button>
+<form class="px-4 pt-4 pb-5 space-y-4" id="personal-profile-form" onsubmit="savePersonalProfile(event)">
+  <div class="rounded-3xl bg-gradient-to-br from-[#0b223d] via-[#144374] to-[#1c5b91] p-5 text-white shadow-lg overflow-hidden relative">
+    <div class="relative z-10 flex items-center gap-3">
+      <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl"><i class="fas fa-user-astronaut"></i></div>
+      <div class="min-w-0"><p class="text-xs text-sky-200 font-bold tracking-widest uppercase">Account settings</p><h2 class="text-xl font-black mt-1">Personal profile</h2><p class="text-xs text-blue-100 mt-1">Keep your account details up to date</p></div>
+    </div>
+    <i class="fas fa-id-card absolute -right-2 -bottom-5 text-8xl text-white/10"></i>
+  </div>
+  <div class="rounded-3xl bg-white p-4 shadow-sm border border-slate-200">
+    <div class="flex items-center gap-2 mb-4"><span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fas fa-user"></i></span><h3 class="font-extrabold text-[#142b45]">Personal details</h3></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <label class="block"><span class="field-caption">First Name</span><input class="profile-field" id="prof-firstname" placeholder="Enter first name" autocomplete="given-name" required type="text"></label>
+      <label class="block"><span class="field-caption">Last Name</span><input class="profile-field" id="prof-lastname" placeholder="Enter last name" autocomplete="family-name" required type="text"></label>
+      <label class="block"><span class="field-caption">Date of Birth</span><input class="profile-field" id="prof-dob" type="date"></label>
+      <label class="block"><span class="field-caption">Place of Birth</span><input class="profile-field" id="prof-pob" placeholder="Enter place of birth" type="text"></label>
+      <div><span class="field-caption">Gender</span><button class="profile-select" id="prof-sex-button" onclick="openProfileSelect('sex')" type="button"><span id="prof-sex-label">Select gender</span><i class="fas fa-chevron-down"></i></button><input id="prof-sex" type="hidden"></div>
+      <div><span class="field-caption">Account Register Date</span><div class="profile-readonly"><span id="prof-reg-date">—</span><i class="fas fa-lock"></i></div></div>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-white p-4 shadow-sm border border-slate-200">
+    <div class="flex items-center gap-2 mb-4"><span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i class="fas fa-address-book"></i></span><h3 class="font-extrabold text-[#142b45]">Contact details</h3></div>
+    <div class="space-y-3">
+      <label class="block"><span class="field-caption">Email</span><input class="profile-field" id="prof-email" placeholder="example@email.com" autocomplete="email" type="email"></label>
+      <label class="block"><span class="field-caption">Phone Number</span><input class="profile-field" id="prof-phone" placeholder="+94 7X XXX XXXX" autocomplete="tel" type="tel"></label>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-white p-4 shadow-sm border border-slate-200">
+    <div class="flex items-center gap-2 mb-4"><span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center"><i class="fas fa-id-card-alt"></i></span><h3 class="font-extrabold text-[#142b45]">Identity document</h3></div>
+    <div class="space-y-3">
+      <div><span class="field-caption">Document Type</span><button class="profile-select" id="prof-doctype-button" onclick="openProfileSelect('docType')" type="button"><span id="prof-doctype-label">Choose document type</span><i class="fas fa-chevron-down"></i></button><input id="prof-doctype" type="hidden"></div>
+      <label class="block"><span class="field-caption">Document Number</span><input class="profile-field" id="prof-docnumber" placeholder="Enter document number" type="text" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="rounded-3xl bg-white p-4 shadow-sm border border-slate-200">
+    <div class="flex items-center gap-2 mb-4"><span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"><i class="fas fa-map-marked-alt"></i></span><h3 class="font-extrabold text-[#142b45]">Residential address</h3></div>
+    <div class="space-y-3">
+      <div><span class="field-caption">Country (Registration country)</span><div class="profile-readonly"><span id="prof-country">—</span><i class="fas fa-lock"></i></div></div>
+      <div><span class="field-caption">Region / Province</span><button class="profile-select" id="prof-region-button" onclick="openProfileSelect('region')" type="button"><span id="prof-region-label">Select region / province</span><i class="fas fa-chevron-down"></i></button><input id="prof-region" type="hidden"></div>
+      <div><span class="field-caption">City / Town</span><button class="profile-select" id="prof-city-button" onclick="openProfileSelect('city')" type="button"><span id="prof-city-label">Select city / town</span><i class="fas fa-chevron-down"></i></button><input id="prof-city" type="hidden"></div>
+      <label class="block"><span class="field-caption">Permanent Residential Address</span><textarea class="profile-field min-h-[92px] resize-y" id="prof-address" placeholder="Enter your permanent residential address"></textarea></label>
+    </div>
+  </div>
+  <button class="w-full rounded-2xl bg-gradient-to-r from-[#78b82a] to-[#69aa1e] text-white font-black py-4 shadow-lg text-base tracking-wide active:scale-[.99] transition" type="submit"><i class="fas fa-check-circle mr-2"></i>Save Profile</button>
 </form>
+<div class="hidden fixed inset-0 z-[120] bg-[#071a2d]/60 backdrop-blur-sm items-end sm:items-center justify-center p-3" id="profile-select-modal" onclick="if(event.target===this)closeProfileSelect()">
+ <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden animate-[fadeIn_.18s_ease-out]">
+  <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between"><div><p class="text-[10px] font-black tracking-[.18em] text-blue-600 uppercase">Choose option</p><h3 class="text-lg font-black text-[#142b45]" id="profile-select-title">Select</h3></div><button class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600" onclick="closeProfileSelect()" type="button"><i class="fas fa-times"></i></button></div>
+  <div class="p-3 max-h-[55vh] overflow-y-auto space-y-2" id="profile-select-options"></div>
+ </div>
+</div>
 </section>
 <!-- ==================== SIMPLE INFORMATION FOOTER ==================== -->
 <footer id="xbet-bottom-footer" class="mt-5 px-4 pt-6 pb-7 text-white bg-gradient-to-b from-[#173653] to-[#0b223d] border-t border-sky-300/20">
@@ -2944,36 +2891,74 @@
             }
         }
 
+        const PROFILE_SELECT_OPTIONS = {
+            sex: ['Male', 'Female', 'Other', 'Prefer not to say'],
+            docType: ['National ID Card (NIC)', 'Passport', 'Driving License'],
+            region: ['Western Province', 'Central Province', 'Southern Province', 'Northern Province', 'Eastern Province', 'North Western Province', 'North Central Province', 'Uva Province', 'Sabaragamuwa Province'],
+            city: ['Colombo', 'Dehiwala-Mount Lavinia', 'Moratuwa', 'Negombo', 'Gampaha', 'Kalutara', 'Kandy', 'Matale', 'Nuwara Eliya', 'Galle', 'Matara', 'Hambantota', 'Jaffna', 'Kilinochchi', 'Mannar', 'Vavuniya', 'Mullaitivu', 'Batticaloa', 'Ampara', 'Trincomalee', 'Kurunegala', 'Puttalam', 'Anuradhapura', 'Polonnaruwa', 'Badulla', 'Monaragala', 'Ratnapura', 'Kegalle']
+        };
+        const PROFILE_SELECT_META = {
+            sex: ['Gender', 'prof-sex', 'prof-sex-label', 'Select gender'],
+            docType: ['Document Type', 'prof-doctype', 'prof-doctype-label', 'Choose document type'],
+            region: ['Region / Province', 'prof-region', 'prof-region-label', 'Select region / province'],
+            city: ['City / Town', 'prof-city', 'prof-city-label', 'Select city / town']
+        };
+        let activeProfileSelect = null;
+        function openProfileSelect(key) {
+            const meta = PROFILE_SELECT_META[key]; if (!meta) return;
+            activeProfileSelect = key;
+            document.getElementById('profile-select-title').textContent = meta[0];
+            const current = document.getElementById(meta[1]).value;
+            const holder = document.getElementById('profile-select-options');
+            holder.innerHTML = '';
+            PROFILE_SELECT_OPTIONS[key].forEach(value => {
+                const button = document.createElement('button');
+                button.type = 'button'; button.className = 'profile-option';
+                const label = document.createElement('span'); label.textContent = value;
+                const check = document.createElement('i'); check.className = current === value ? 'fas fa-check-circle text-blue-600' : 'far fa-circle text-slate-300';
+                button.append(label, check); button.addEventListener('click', () => chooseProfileSelect(key, value)); holder.appendChild(button);
+            });
+            const modal = document.getElementById('profile-select-modal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+        function chooseProfileSelect(key, value) {
+            const meta = PROFILE_SELECT_META[key]; if (!meta) return;
+            document.getElementById(meta[1]).value = value;
+            document.getElementById(meta[2]).textContent = value;
+            closeProfileSelect();
+        }
+        function closeProfileSelect() {
+            const modal = document.getElementById('profile-select-modal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+            activeProfileSelect = null;
+        }
+        function setProfileSelectValue(key, value) {
+            const meta = PROFILE_SELECT_META[key]; if (!meta) return;
+            document.getElementById(meta[1]).value = value || '';
+            document.getElementById(meta[2]).textContent = value || meta[3];
+        }
         function openPersonalProfileScreen() {
-            if (!currentUser) {
-                showNotFoundCard('Personal profile');
-                return;
-            }
+            if (!currentUser) { showNotFoundCard('Personal profile'); return; }
             const profile = loadProfileData();
-            document.getElementById('prof-account-id').innerText = currentUser.id;
-            document.getElementById('prof-password-masked').innerText = '•'.repeat((currentUser.password || '12345678').length);
-            document.getElementById('prof-reg-date').innerText = profile.regDate || '08/12/2026';
-            document.getElementById('prof-country').innerText = profile.country || 'Sri Lanka';
-
+            const reg = profile.regDate || currentUser.regDate || currentUser.createdAt || '';
+            document.getElementById('prof-reg-date').innerText = reg && typeof reg === 'string' ? reg : '—';
+            document.getElementById('prof-country').innerText = profile.country || currentUser.country || '—';
             document.getElementById('prof-phone').value = profile.phone || currentUser.phone || '';
             document.getElementById('prof-email').value = profile.email || currentUser.email || '';
             document.getElementById('prof-lastname').value = profile.lastName || '';
             document.getElementById('prof-firstname').value = profile.firstName || '';
             document.getElementById('prof-dob').value = profile.dob || '';
             document.getElementById('prof-pob').value = profile.pob || '';
-            document.getElementById('prof-doctype').value = profile.docType || '';
-            document.getElementById('prof-region').value = profile.region || '';
-            document.getElementById('prof-city').value = profile.city || '';
+            document.getElementById('prof-docnumber').value = profile.docNumber || '';
             document.getElementById('prof-address').value = profile.address || '';
-            document.getElementById('prof-sex').value = profile.sex || '';
-
+            setProfileSelectValue('sex', profile.sex || profile.gender || '');
+            setProfileSelectValue('docType', profile.docType || '');
+            setProfileSelectValue('region', profile.region || '');
+            setProfileSelectValue('city', profile.city || '');
             navigateTo('profile');
         }
 
         function savePersonalProfile(e) {
             e.preventDefault();
             if (!currentUser) return;
-
             const existing = loadProfileData();
             const updatedProfile = {
                 ...existing,
@@ -2983,32 +2968,24 @@
                 firstName: document.getElementById('prof-firstname').value.trim(),
                 dob: document.getElementById('prof-dob').value,
                 pob: document.getElementById('prof-pob').value.trim(),
+                sex: document.getElementById('prof-sex').value,
+                gender: document.getElementById('prof-sex').value,
                 docType: document.getElementById('prof-doctype').value,
-                country: existing.country || 'Sri Lanka',
+                docNumber: document.getElementById('prof-docnumber').value.trim(),
+                country: currentUser.country || existing.country || 'Sri Lanka',
                 region: document.getElementById('prof-region').value,
                 city: document.getElementById('prof-city').value,
                 address: document.getElementById('prof-address').value.trim(),
-                sex: document.getElementById('prof-sex').value,
-                regDate: existing.regDate || new Date().toLocaleDateString('en-GB')
+                regDate: existing.regDate || currentUser.regDate || new Date().toLocaleDateString('en-GB')
             };
-
             localStorage.setItem(getProfileStorageKey(), JSON.stringify(updatedProfile));
-            if (updatedProfile.firstName?.trim() && updatedProfile.lastName?.trim()) {
-                const requests = loadWithdrawalsList();
-                let changed = false;
-                requests.forEach(req => {
-                    if (req.status === 'NEEDS_PROFILE') {
-                        req.status = 'PENDING';
-                        req.rejectReason = '';
-                        req.code = req.code || ('WD-' + Math.floor(100000 + Math.random() * 900000));
-                        changed = true;
-                    }
-                });
+            if (updatedProfile.firstName && updatedProfile.lastName) {
+                const requests = loadWithdrawalsList(); let changed = false;
+                requests.forEach(req => { if (req.status === 'NEEDS_PROFILE') { req.status = 'PENDING'; req.rejectReason = ''; req.code = req.code || ('WD-' + Math.floor(100000 + Math.random() * 900000)); changed = true; } });
                 if (changed) saveWithdrawalsList(requests);
             }
-            updateMenuIdentityUI();
-            renderWithdrawalRequestsUI();
-            navigateTo('menu');
+            updateMenuIdentityUI(); renderWithdrawalRequestsUI(); navigateTo('menu');
+            if (typeof showToast === 'function') showToast('Profile saved successfully');
         }
 
         // ==================== LIGHT & DARK MODE SYSTEM ====================
@@ -5178,6 +5155,7 @@
           phone: user.phoneNumber || '',
           displayName: user.displayName || '',
           country: document.getElementById('reg-country')?.value || 'Sri Lanka',
+          regDate: user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB'),
           currency: document.getElementById('reg-currency')?.value || 'LKR',
           // Demo-only display balance. Never use browser storage as a real wallet.
           balance: 0,
