@@ -366,6 +366,207 @@
 .profile-option{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid #e7edf4;border-radius:14px;background:#f8fafc;color:#1e293b;font-size:14px;font-weight:700;text-align:left}
 .profile-option:active{background:#eaf2ff;border-color:#93c5fd}
 </style>
+
+<style id="security-withdraw-premium-refresh">
+/* Premium refresh: Security + Withdraw Funds only */
+#screen-security, #screen-withdraw {
+  background: #edf3f9 !important;
+  color: #172b43;
+}
+#screen-security > .sticky, #screen-withdraw > .sticky {
+  background: linear-gradient(110deg,#0b223d 0%,#164978 100%) !important;
+  box-shadow: 0 8px 22px rgba(9,34,61,.16) !important;
+  min-height: 66px;
+}
+#screen-security > .sticky h1, #screen-withdraw > .sticky h1 {
+  font-size: 15px;
+  letter-spacing: .075em;
+  font-weight: 900;
+}
+#screen-security > .sticky button, #screen-withdraw > .sticky button {
+  width: 42px; height: 42px; border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.13);
+}
+#screen-security > div:last-child, #screen-withdraw > div:last-child {
+  max-width: 760px; margin: 0 auto;
+  padding: 17px 15px 30px;
+  gap: 17px;
+}
+#screen-security > div:last-child > div,
+#screen-security > div:last-child > button,
+#screen-withdraw #withdraw-requests-list > div,
+#screen-withdraw #withdraw-form {
+  border-radius: 20px !important;
+  border: 1px solid #dce7f2 !important;
+  box-shadow: 0 5px 18px rgba(19,53,83,.055) !important;
+}
+#screen-security > div:last-child > div:first-child {
+  padding: 20px !important;
+  min-height: 132px;
+  background: linear-gradient(135deg,#fff 0%,#f5f9ff 100%);
+  border-color: #d8e6f4 !important;
+  position: relative;
+}
+#screen-security > div:last-child > div:first-child h2 {
+  font-size: 16px !important; letter-spacing: -.02em;
+  color: #102b48 !important;
+}
+#screen-security > div:last-child > div:first-child p {
+  font-size: 13px !important; line-height: 1.55;
+  color: #66788d !important; max-width: 390px;
+}
+#screen-security #sec-score-text {
+  font-size: 14px !important; color: #123b67 !important;
+}
+#screen-security > div:last-child > div:nth-child(2) {
+  overflow: hidden;
+  background: #fff;
+}
+#screen-security > div:last-child > div:nth-child(2) > button {
+  min-height: 68px; padding: 15px 17px !important;
+  gap: 12px; transition: background .2s, transform .2s;
+}
+#screen-security > div:last-child > div:nth-child(2) > button:active {
+  transform: scale(.99);
+}
+#screen-security > div:last-child > div:nth-child(2) > button > div:first-child {
+  gap: 13px;
+}
+#screen-security > div:last-child > div:nth-child(2) > button > div:first-child > i,
+#screen-security > div:last-child > div:nth-child(2) > button > div:first-child > span:first-child {
+  width: 37px !important; height: 37px;
+  border-radius: 12px; display: inline-flex;
+  align-items: center; justify-content: center;
+  background: #edf5ff; color: #2466a5 !important;
+  font-size: 15px;
+}
+#screen-security > div:last-child > div:nth-child(2) > button > div:first-child > span:last-child {
+  color: #20334a !important; font-size: 14px;
+  font-weight: 800;
+}
+#screen-security > div:last-child > div:nth-child(2) > button > span:last-child {
+  min-width: 25px; min-height: 25px;
+  display: inline-flex; justify-content: center; align-items: center;
+}
+#screen-security > div:last-child > div:nth-child(3) {
+  padding: 19px !important; gap: 14px !important;
+}
+#screen-security > div:last-child > div:nth-child(3) h3 {
+  color: #173653 !important; font-size: 15px !important;
+}
+#screen-security > div:last-child > div:nth-child(3) > div {
+  border-radius: 15px !important; padding: 13px !important;
+  background: #f1f7fd !important; border-color: #d5e5f5 !important;
+}
+#screen-security > div:last-child > div:nth-child(3) > div > div:last-child p:first-child {
+  color: #15936c !important; font-size: 12px;
+}
+#screen-security > div:last-child > div:nth-child(3) > button {
+  border-radius: 13px !important; min-height: 48px;
+  background: linear-gradient(100deg,#2468b2,#174b83) !important;
+  box-shadow: 0 5px 12px rgba(29,99,184,.18);
+}
+#screen-security > div:last-child > button:last-child {
+  padding: 17px 18px !important; min-height: 60px;
+  background: #fff; color: #203650 !important;
+  border-radius: 17px !important;
+}
+#screen-withdraw #withdraw-top-bal {
+  padding: 8px 13px !important; border-radius: 999px;
+  background: rgba(255,255,255,.13) !important;
+  color: #d9efff !important; border: 1px solid rgba(255,255,255,.12);
+}
+#screen-withdraw #withdraw-profile-alert {
+  padding: 17px !important; border-radius: 19px !important;
+  background: linear-gradient(135deg,#fff5f6,#fff0f2) !important;
+  border: 1px solid #f5c3ce !important;
+  box-shadow: 0 6px 18px rgba(190,35,75,.06) !important;
+}
+#screen-withdraw #withdraw-profile-alert p:first-child {
+  font-size: 13px !important; letter-spacing: .035em;
+}
+#screen-withdraw #withdraw-profile-alert p:nth-child(2) {
+  font-size: 13px !important; line-height: 1.5;
+}
+#screen-withdraw #withdraw-profile-alert button {
+  min-height: 47px; border-radius: 13px !important;
+  background: linear-gradient(100deg,#e51e50,#c91543) !important;
+  box-shadow: 0 5px 13px rgba(213,25,72,.16);
+}
+#screen-withdraw h2 {
+  font-size: 13px !important; color: #1b4a72 !important;
+  letter-spacing: .055em;
+}
+#screen-withdraw #withdraw-requests-list > div {
+  padding: 19px !important; background: #fff;
+  color: #8594a6 !important; font-size: 13px !important;
+}
+#screen-withdraw #withdraw-form {
+  padding: 20px !important; gap: 18px !important;
+  background: linear-gradient(160deg,#fff 0%,#fbfdff 100%) !important;
+  border-color: #d6e5f4 !important;
+}
+#screen-withdraw #withdraw-form > div:first-child {
+  padding-bottom: 14px !important; border-color: #e7eef5 !important;
+}
+#screen-withdraw #withdraw-form h3 {
+  color: #153653 !important; font-size: 15px !important;
+  letter-spacing: .025em;
+}
+#screen-withdraw #withdraw-form > div:first-child > span {
+  background: #edf5ff !important; color: #245783 !important;
+  padding: 7px 12px !important; font-size: 11px;
+}
+#screen-withdraw #withdraw-form label {
+  color: #244c70 !important; font-size: 12px !important;
+  font-weight: 800 !important; margin-bottom: 8px !important;
+}
+#screen-withdraw #wd-amount,
+#screen-withdraw #wd-city,
+#screen-withdraw #wd-agent {
+  width: 100%; min-height: 57px;
+  border: 1px solid #d6e1ec !important;
+  border-radius: 15px !important;
+  background: #f9fbfe !important;
+  color: #1b2e43 !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important; font-weight: 750 !important;
+  outline: none; transition: .2s;
+}
+#screen-withdraw #wd-amount:focus,
+#screen-withdraw #wd-city:focus,
+#screen-withdraw #wd-agent:focus {
+  border-color: #3981c4 !important; background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(49,124,190,.10) !important;
+}
+#screen-withdraw #wd-amount::placeholder { color: #9aa8b8; }
+#screen-withdraw #withdraw-form .grid button {
+  min-height: 43px; border-radius: 12px !important;
+  background: #eef5fd !important; border: 1px solid #dce9f7 !important;
+  color: #24537c !important; font-size: 12px;
+  transition: .18s;
+}
+#screen-withdraw #withdraw-form .grid button:active {
+  background: #dcecff !important; transform: scale(.97);
+}
+#screen-withdraw #withdraw-form > button[type="submit"] {
+  min-height: 57px; border-radius: 15px !important;
+  background: linear-gradient(100deg,#80bf2b 0%,#63a91e 100%) !important;
+  box-shadow: 0 7px 15px rgba(103,169,34,.20) !important;
+  letter-spacing: .045em; font-size: 13px !important;
+}
+#screen-withdraw #withdraw-form > button[type="submit"]:active {
+  transform: translateY(1px) scale(.995);
+}
+@media (max-width: 380px) {
+  #screen-security > div:last-child, #screen-withdraw > div:last-child { padding: 13px 11px 26px; }
+  #screen-security > div:last-child > div:nth-child(2) > button { padding: 13px !important; }
+  #screen-security > div:last-child > div:nth-child(2) > button > div:first-child > span:last-child { font-size: 12px; }
+  #screen-withdraw #withdraw-form { padding: 15px !important; }
+}
+</style>
+
 </head>
 <body class="pb-28 select-none text-slate-800">
 <!-- ==================== PAGE TRANSITION ANIMATED LOADER ==================== -->
