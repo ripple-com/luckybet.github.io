@@ -357,6 +357,12 @@
 .profile-readonly i{color:#94a3b8;font-size:12px}
 .profile-select{cursor:pointer;text-align:left}
 .profile-select i{color:#64748b;font-size:11px}
+.dob-select-wrap{position:relative;display:block;min-width:0;border:1px solid #dce4ed;border-radius:14px;background:#f8fafc;padding:8px 10px 7px}
+.dob-select-wrap:focus-within{border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.10)}
+.dob-select-wrap>span{display:block;color:#94a3b8;font-size:10px;font-weight:800;margin:0 0 2px}
+.dob-native-select{appearance:none;-webkit-appearance:none;width:100%;height:28px;padding:0 18px 0 0;background:transparent;border:0;outline:none;color:#142b45;font-size:13px;font-weight:800}
+.dob-select-wrap>i{position:absolute;right:10px;bottom:15px;color:#64748b;font-size:10px;pointer-events:none}
+
 .profile-option{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid #e7edf4;border-radius:14px;background:#f8fafc;color:#1e293b;font-size:14px;font-weight:700;text-align:left}
 .profile-option:active{background:#eaf2ff;border-color:#93c5fd}
 </style>
@@ -2052,7 +2058,15 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <label class="block"><span class="field-caption">First Name</span><input class="profile-field" id="prof-firstname" placeholder="Enter first name" autocomplete="given-name" required type="text"></label>
       <label class="block"><span class="field-caption">Last Name</span><input class="profile-field" id="prof-lastname" placeholder="Enter last name" autocomplete="family-name" required type="text"></label>
-      <label class="block"><span class="field-caption">Date of Birth</span><input class="profile-field" id="prof-dob" type="date"></label>
+      <div class="block">
+        <span class="field-caption">Date of Birth</span>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="dob-select-wrap"><span>Day</span><select class="dob-native-select" id="prof-dob-day" aria-label="Birth day"><option value="">Day</option></select><i class="fas fa-chevron-down"></i></label>
+          <label class="dob-select-wrap"><span>Month</span><select class="dob-native-select" id="prof-dob-month" aria-label="Birth month"><option value="">Month</option></select><i class="fas fa-chevron-down"></i></label>
+          <label class="dob-select-wrap"><span>Year</span><select class="dob-native-select" id="prof-dob-year" aria-label="Birth year"><option value="">Year</option></select><i class="fas fa-chevron-down"></i></label>
+        </div>
+        <input id="prof-dob" type="hidden">
+      </div>
       <label class="block"><span class="field-caption">Place of Birth</span><input class="profile-field" id="prof-pob" placeholder="Enter place of birth" type="text"></label>
       <div><span class="field-caption">Gender</span><button class="profile-select" id="prof-sex-button" onclick="openProfileSelect('sex')" type="button"><span id="prof-sex-label">Select gender</span><i class="fas fa-chevron-down"></i></button><input id="prof-sex" type="hidden"></div>
       <div><span class="field-caption">Account Register Date</span><div class="profile-readonly"><span id="prof-reg-date">—</span><i class="fas fa-lock"></i></div></div>
@@ -2897,6 +2911,41 @@
             region: ['Western Province', 'Central Province', 'Southern Province', 'Northern Province', 'Eastern Province', 'North Western Province', 'North Central Province', 'Uva Province', 'Sabaragamuwa Province'],
             city: ['Colombo', 'Dehiwala-Mount Lavinia', 'Moratuwa', 'Negombo', 'Gampaha', 'Kalutara', 'Kandy', 'Matale', 'Nuwara Eliya', 'Galle', 'Matara', 'Hambantota', 'Jaffna', 'Kilinochchi', 'Mannar', 'Vavuniya', 'Mullaitivu', 'Batticaloa', 'Ampara', 'Trincomalee', 'Kurunegala', 'Puttalam', 'Anuradhapura', 'Polonnaruwa', 'Badulla', 'Monaragala', 'Ratnapura', 'Kegalle']
         };
+        function initProfileDobSelects(value = '') {
+            const dayEl = document.getElementById('prof-dob-day');
+            const monthEl = document.getElementById('prof-dob-month');
+            const yearEl = document.getElementById('prof-dob-year');
+            if (!dayEl || !monthEl || !yearEl) return;
+            const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            monthEl.innerHTML = '<option value="">Month</option>' + months.map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}">${m}</option>`).join('');
+            const currentYear = new Date().getFullYear();
+            yearEl.innerHTML = '<option value="">Year</option>' + Array.from({length: currentYear-1899},(_,i)=>currentYear-i).map(y=>`<option value="${y}">${y}</option>`).join('');
+            const parts = /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value.split('-') : ['', '', ''];
+            yearEl.value = parts[0] || '';
+            monthEl.value = parts[1] || '';
+            refreshProfileDobDays(parts[2] || '');
+            dayEl.value = parts[2] || '';
+            updateProfileDobValue();
+            dayEl.onchange = updateProfileDobValue;
+            monthEl.onchange = () => { refreshProfileDobDays(); updateProfileDobValue(); };
+            yearEl.onchange = () => { refreshProfileDobDays(); updateProfileDobValue(); };
+        }
+        function refreshProfileDobDays(selectedDay = '') {
+            const dayEl = document.getElementById('prof-dob-day');
+            const month = Number(document.getElementById('prof-dob-month').value);
+            const year = Number(document.getElementById('prof-dob-year').value);
+            const maxDays = month ? new Date(year || 2000, month, 0).getDate() : 31;
+            const previous = selectedDay || dayEl.value;
+            dayEl.innerHTML = '<option value="">Day</option>' + Array.from({length:maxDays},(_,i)=>i+1).map(d=>`<option value="${String(d).padStart(2,'0')}">${d}</option>`).join('');
+            if (previous && Number(previous) <= maxDays) dayEl.value = String(previous).padStart(2,'0');
+        }
+        function updateProfileDobValue() {
+            const day = document.getElementById('prof-dob-day').value;
+            const month = document.getElementById('prof-dob-month').value;
+            const year = document.getElementById('prof-dob-year').value;
+            document.getElementById('prof-dob').value = day && month && year ? `${year}-${month}-${day}` : '';
+        }
+
         const PROFILE_SELECT_META = {
             sex: ['Gender', 'prof-sex', 'prof-sex-label', 'Select gender'],
             docType: ['Document Type', 'prof-doctype', 'prof-doctype-label', 'Choose document type'],
@@ -2945,7 +2994,7 @@
             document.getElementById('prof-email').value = profile.email || currentUser.email || '';
             document.getElementById('prof-lastname').value = profile.lastName || '';
             document.getElementById('prof-firstname').value = profile.firstName || '';
-            document.getElementById('prof-dob').value = profile.dob || '';
+            initProfileDobSelects(profile.dob || '');
             document.getElementById('prof-pob').value = profile.pob || '';
             document.getElementById('prof-docnumber').value = profile.docNumber || '';
             document.getElementById('prof-address').value = profile.address || '';
