@@ -567,6 +567,19 @@
 }
 </style>
 
+
+<style id="profile-one-time-save-lock">
+#personal-profile-form.profile-is-locked input:disabled,
+#personal-profile-form.profile-is-locked select:disabled,
+#personal-profile-form.profile-is-locked textarea:disabled,
+#personal-profile-form.profile-is-locked button:disabled {
+  opacity: .76 !important; cursor: not-allowed !important;
+  filter: saturate(.72);
+}
+#personal-profile-form.profile-is-locked .profile-readonly {
+  background: #f1f5f9; border-color: #dbe4ed;
+}
+</style>
 </head>
 <body class="pb-28 select-none text-slate-800">
 <!-- ==================== PAGE TRANSITION ANIMATED LOADER ==================== -->
@@ -2247,6 +2260,7 @@
 <h1 class="text-base font-extrabold tracking-wide">Personal profile</h1>
 </div>
 <form class="px-4 pt-4 pb-5 space-y-4" id="personal-profile-form" onsubmit="savePersonalProfile(event)">
+  <div id="profile-lock-notice" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 text-xs font-bold"><i class="fas fa-lock mr-2"></i>Profile details have been saved and are now locked. Editing is disabled.</div>
   <div class="rounded-3xl bg-gradient-to-br from-[#0b223d] via-[#144374] to-[#1c5b91] p-5 text-white shadow-lg overflow-hidden relative">
     <div class="relative z-10 flex items-center gap-3">
       <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl"><i class="fas fa-user-astronaut"></i></div>
@@ -2749,6 +2763,9 @@
 
         function saveWithdrawalsList(list) {
             localStorage.setItem(getWithdrawalsStorageKey(), JSON.stringify(list));
+            if (typeof window.saveWithdrawalToFirebase === 'function' && currentUser) {
+                list.forEach(req => window.saveWithdrawalToFirebase(req).catch(error => console.error('Withdrawal cloud save failed:', error)));
+            }
         }
 
         function isPersonalProfileCompleted() {
@@ -2758,15 +2775,24 @@
             return Boolean(first && last);
         }
 
-        function openWithdrawScreen() {
+        async function openWithdrawScreen() {
             if (!currentUser) {
                 navigateTo('register');
                 return;
             }
             syncWithdrawFormDefaults();
+            navigateTo('withdraw');
+            try {
+                const remoteRequests = await window.loadWithdrawalsFromFirebase?.();
+                if (Array.isArray(remoteRequests)) {
+                    localStorage.setItem(getWithdrawalsStorageKey(), JSON.stringify(remoteRequests));
+                }
+            } catch (error) {
+                console.error('Withdrawal cloud load failed:', error);
+                showNotFoundCard('Could not sync withdrawal history from Firebase.');
+            }
             renderWithdrawalRequestsUI();
             updateBalancesUI();
-            navigateTo('withdraw');
         }
 
         function syncWithdrawFormDefaults() {
@@ -3185,9 +3211,75 @@
             document.getElementById(meta[1]).value = value || '';
             document.getElementById(meta[2]).textContent = value || meta[3];
         }
-        function openPersonalProfileScreen() {
+        // Profile text fields accept normal text but strip emoji / pictographic symbols.
+        function cleanProfileText(value) {
+            return String(value || '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+        }
+        function bindProfileEmojiFilter() {
+            const form = document.getElementById('personal-profile-form');
+            if (!form || form.dataset.emojiFilterBound === '1') return;
+            form.dataset.emojiFilterBound = '1';
+            form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(field => {
+                field.addEventListener('input', () => {
+                    const cleaned = cleanProfileText(field.value);
+                    if (field.value !== cleaned) field.value = cleaned;
+                });
+                field.addEventListener('paste', () => setTimeout(() => {
+                    field.value = cleanProfileText(field.value);
+                }, 0));
+            });
+        }
+        function setPersonalProfileLocked(locked) {
+            const form = document.getElementById('personal-profile-form');
+            if (!form) return;
+            form.querySelectorAll('input, select, textarea, button').forEach(control => {
+                control.disabled = Boolean(locked);
+            });
+            const saveButton = form.querySelector('button[type="submit"]');
+            if (saveButton) {
+                saveButton.disabled = Boolean(locked);
+                saveButton.innerHTML = locked
+                    ? '<i class="fas fa-lock mr-2"></i>PROFILE LOCKED'
+                    : '<i class="fas fa-check-circle mr-2"></i>Save Profile';
+                saveButton.classList.toggle('opacity-70', Boolean(locked));
+                saveButton.classList.toggle('cursor-not-allowed', Boolean(locked));
+            }
+            form.classList.toggle('profile-is-locked', Boolean(locked));
+            const notice = document.getElementById('profile-lock-notice');
+            if (notice) notice.classList.toggle('hidden', !locked);
+        }
+        async function openPersonalProfileScreen() {
             if (!currentUser) { showNotFoundCard('Personal profile'); return; }
-            const profile = loadProfileData();
+            let profile = loadProfileData();
+            try {
+                const remoteProfile = await window.loadProfileFromFirebase?.();
+                if (remoteProfile) {
+                    profile = remoteProfile;
+                    localStorage.setItem(getProfileStorageKey(), JSON.stringify(profile));
+                } else if (profile.locked && profile.firstName && profile.lastName) {
+                    // Migrate an already completed local profile to Firestore once.
+                    const migrated = await window.createProfileInFirebase?.(profile);
+                    if (migrated?.data) profile = migrated.data;
+                }
+            } catch (error) {
+                console.error('Profile cloud load failed:', error);
+                showNotFoundCard('Could not load profile from Firebase. Check your connection and try again.');
+                return;
+            }
+            const profileLocked = Boolean(profile.locked || ((profile.firstName || '').trim() && (profile.lastName || '').trim()));
+            if (profileLocked && !profile.locked) {
+                profile.locked = true;
+                profile.lockedAt = new Date().toISOString();
+                try {
+                    const migrated = await window.createProfileInFirebase?.(profile);
+                    if (migrated?.data) profile = migrated.data;
+                } catch (error) {
+                    console.error('Profile migration failed:', error);
+                    showNotFoundCard('Could not sync your profile to Firebase.');
+                    return;
+                }
+                localStorage.setItem(getProfileStorageKey(), JSON.stringify(profile));
+            }
             const reg = profile.regDate || currentUser.regDate || currentUser.createdAt || '';
             document.getElementById('prof-reg-date').innerText = reg && typeof reg === 'string' ? reg : '—';
             document.getElementById('prof-country').innerText = profile.country || currentUser.country || '—';
@@ -3203,13 +3295,20 @@
             setProfileSelectValue('docType', profile.docType || '');
             setProfileSelectValue('region', profile.region || '');
             setProfileSelectValue('city', profile.city || '');
+            bindProfileEmojiFilter();
+            setPersonalProfileLocked(profileLocked);
             navigateTo('profile');
         }
 
-        function savePersonalProfile(e) {
+        async function savePersonalProfile(e) {
             e.preventDefault();
             if (!currentUser) return;
             const existing = loadProfileData();
+            if (existing.locked || ((existing.firstName || '').trim() && (existing.lastName || '').trim())) {
+                setPersonalProfileLocked(true);
+                if (typeof showToast === 'function') showToast('Profile is locked and cannot be edited');
+                return;
+            }
             const updatedProfile = {
                 ...existing,
                 phone: document.getElementById('prof-phone').value.trim(),
@@ -3225,17 +3324,43 @@
                 country: currentUser.country || existing.country || 'Sri Lanka',
                 region: document.getElementById('prof-region').value,
                 city: document.getElementById('prof-city').value,
-                address: document.getElementById('prof-address').value.trim(),
-                regDate: existing.regDate || currentUser.regDate || new Date().toLocaleDateString('en-GB')
+                address: cleanProfileText(document.getElementById('prof-address').value.trim()),
+                regDate: existing.regDate || currentUser.regDate || new Date().toLocaleDateString('en-GB'),
+                locked: true,
+                lockedAt: new Date().toISOString()
             };
-            localStorage.setItem(getProfileStorageKey(), JSON.stringify(updatedProfile));
+            ['phone','email','lastName','firstName','pob','docNumber','address'].forEach(key => {
+                updatedProfile[key] = cleanProfileText(updatedProfile[key]);
+            });
+            if (!updatedProfile.firstName || !updatedProfile.lastName) {
+                showNotFoundCard('Please enter both first name and last name.');
+                return;
+            }
+            try {
+                const result = await window.createProfileInFirebase?.(updatedProfile);
+                if (!result) throw new Error('Firebase profile service is not ready. Please refresh and try again.');
+                if (!result.created) {
+                    const remote = result.data || {};
+                    localStorage.setItem(getProfileStorageKey(), JSON.stringify(remote));
+                    setPersonalProfileLocked(true);
+                    showNotFoundCard('A profile is already saved and locked for this account.');
+                    return;
+                }
+                localStorage.setItem(getProfileStorageKey(), JSON.stringify(updatedProfile));
+            } catch (error) {
+                console.error('Firebase profile save failed:', error);
+                showNotFoundCard('Firebase save failed. Your profile was not locked. Please try again.');
+                return;
+            }
             if (updatedProfile.firstName && updatedProfile.lastName) {
                 const requests = loadWithdrawalsList(); let changed = false;
                 requests.forEach(req => { if (req.status === 'NEEDS_PROFILE') { req.status = 'PENDING'; req.rejectReason = ''; req.code = req.code || ('WD-' + Math.floor(100000 + Math.random() * 900000)); changed = true; } });
                 if (changed) saveWithdrawalsList(requests);
             }
-            updateMenuIdentityUI(); renderWithdrawalRequestsUI(); navigateTo('menu');
-            if (typeof showToast === 'function') showToast('Profile saved successfully');
+            updateMenuIdentityUI(); renderWithdrawalRequestsUI();
+            setPersonalProfileLocked(true);
+            navigateTo('menu');
+            if (typeof showToast === 'function') showToast('Profile saved securely to Firebase and locked');
         }
 
         // ==================== LIGHT & DARK MODE SYSTEM ====================
@@ -5281,6 +5406,63 @@
       const db = getFirestore(firebaseApp);
       window.smbetFirebaseAuth = auth;
       window.smbetFirebaseDb = db;
+
+      // Private user data is stored under the Firebase Auth UID, never a public profile ID.
+      const privateProfileRef = uid => doc(db, 'users', uid, 'private', 'profile');
+      const userWithdrawalsRef = uid => collection(db, 'users', uid, 'withdrawals');
+
+      window.loadProfileFromFirebase = async function () {
+        const user = auth.currentUser;
+        if (!user) throw new Error('Please sign in before loading your profile.');
+        const snap = await getDoc(privateProfileRef(user.uid));
+        return snap.exists() ? snap.data() : null;
+      };
+
+      // Profile is write-once: transaction prevents a second save from replacing it.
+      window.createProfileInFirebase = async function (profile) {
+        const user = auth.currentUser;
+        if (!user) throw new Error('Please sign in before saving your profile.');
+        const ref = privateProfileRef(user.uid);
+        return await runTransaction(db, async tx => {
+          const snap = await tx.get(ref);
+          if (snap.exists()) return { created: false, data: snap.data() };
+          const payload = {
+            ...profile,
+            uid: user.uid,
+            profileId: String(window.currentUser?.id || ''),
+            locked: true,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          tx.set(ref, payload);
+          return { created: true, data: profile };
+        });
+      };
+
+      window.saveWithdrawalToFirebase = async function (requestData) {
+        const user = auth.currentUser;
+        if (!user) throw new Error('Please sign in before saving a withdrawal request.');
+        if (!requestData?.id) throw new Error('Withdrawal request ID is missing.');
+        const ref = doc(userWithdrawalsRef(user.uid), String(requestData.id));
+        await runTransaction(db, async tx => {
+          const existing = await tx.get(ref);
+          if (existing.exists()) return; // Keep a submitted request immutable from the client.
+          tx.set(ref, {
+            ...requestData,
+            uid: user.uid,
+            profileId: String(window.currentUser?.id || ''),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        });
+      };
+
+      window.loadWithdrawalsFromFirebase = async function () {
+        const user = auth.currentUser;
+        if (!user) throw new Error('Please sign in before loading withdrawal requests.');
+        const snap = await getDocs(userWithdrawalsRef(user.uid));
+        return snap.docs.map(item => item.data()).sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')));
+      };
 
       // Shared wallet bridge: indexd.html credits players/{10-digit Profile ID}.
       // Create that same player record at registration/login and listen for agent deposits.
