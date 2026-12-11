@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>SMBET - Sports, Cricket, Crash, Aviator, Plinko, Apple Of Fortune &amp; Under Or Over 7</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
@@ -377,7 +377,7 @@
 </div>
 <div class="hidden flex items-center space-x-2.5" id="header-user-info">
 <div class="text-right mr-1">
-<span class="text-sm font-extrabold text-white block leading-none" id="user-balance">10,000.00</span>
+<span class="text-sm font-extrabold text-white block leading-none" id="user-balance">0.00</span>
 <span class="text-[11px] text-sky-200 font-semibold">LKR</span>
 </div>
 <button class="sm-lime-btn text-white text-sm font-bold px-3.5 py-2 rounded-md shadow" onclick="openDepositNoticeModal()">
@@ -390,7 +390,7 @@
 </div>
 </header>
 <!-- ==================== REGISTRATION SCREEN ==================== -->
-<section class="w-full" id="screen-register">
+<section class="hidden w-full" id="screen-register">
 <div class="sm-blue-mid text-white px-4 py-3 flex items-center space-x-3 shadow-sm">
 <button class="bg-white/15 hover:bg-white/25 w-8 h-8 rounded flex items-center justify-center" onclick="navigateTo('login')">
 <i class="fas fa-arrow-left text-sm"></i>
@@ -565,13 +565,13 @@
 <img alt="Crash" class="w-7 h-7 rounded object-cover shrink-0" src="images/371_uqullo.jpg"/>
 <span class="truncate">CRASH</span>
 </button>
-<button class="bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Pinko')">
+<button class="bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Plinko')">
 <img alt="Plinko" class="w-7 h-7 rounded object-cover shrink-0" src="images/6e0bb0cd320562c6af6fa79ee45e2e95_twl510.png"/>
 <span class="truncate">PLINKO</span>
 </button>
-<button class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Car Resing')">
-<img alt="Car Resing" class="w-7 h-7 rounded object-cover shrink-0" src="images/unnamed_hcmi5w.jpg"/>
-<span class="truncate">Car Resing</span>
+<button class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Car Racing')">
+<img alt="Car Racing" class="w-7 h-7 rounded object-cover shrink-0" src="images/unnamed_hcmi5w.jpg"/>
+<span class="truncate">Car Racing</span>
 </button>
 </div>
 <div class="grid grid-cols-4 gap-2">
@@ -579,9 +579,9 @@
 <img alt="Apple" class="w-7 h-7 rounded object-cover shrink-0" src="images/9143921_tyot06.jpg"/>
 <span class="truncate">Apple</span>
 </button>
-<button class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Bank Run')">
-<img alt="Bank Run" class="w-7 h-7 rounded object-cover shrink-0" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
-<span class="truncate">Bank Run</span>
+<button class="bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Bano Run')">
+<img alt="Bano Run" class="w-7 h-7 rounded object-cover shrink-0" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
+<span class="truncate">Bano Run</span>
 </button>
 <button class="bg-white/15 hover:bg-white/25 text-white text-[10px] font-extrabold py-2 px-1.5 rounded-lg flex items-center justify-center space-x-1.5 border border-white/10" onclick="openMiniGame('Under Or Over 7')">
 <img alt="Under Or Over 7" class="w-7 h-7 rounded object-cover shrink-0" src="images/7-up-down-game-development_xbbsyc.png"/>
@@ -610,19 +610,19 @@
 </div>
 <p class="text-xs font-bold text-slate-800 leading-tight">Crash</p>
 </div>
-<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Pinko')">
+<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Plinko')">
 <div class="h-28 rounded-lg bg-gradient-to-br from-sky-800 via-blue-900 to-indigo-950 overflow-hidden relative flex flex-col items-center justify-center text-white mb-1.5">
 <img alt="Plinko" class="w-full h-full object-cover" src="images/6e0bb0cd320562c6af6fa79ee45e2e95_twl510.png"/>
 <span class="absolute bottom-1 inset-x-1 bg-black/75 text-amber-300 text-[10px] font-black py-0.5 rounded">Plinko</span>
 </div>
 <p class="text-xs font-bold text-slate-800 leading-tight">Plinko</p>
 </div>
-<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Car Resing')">
+<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Car Racing')">
 <div class="h-28 rounded-lg bg-gradient-to-br from-amber-600 via-red-800 to-slate-950 overflow-hidden relative flex flex-col items-center justify-center text-white mb-1.5">
-<img alt="Car Resing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
-<span class="absolute bottom-1 inset-x-1 bg-black/75 text-amber-300 text-[10px] font-black py-0.5 rounded">Car Resing</span>
+<img alt="Car Racing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
+<span class="absolute bottom-1 inset-x-1 bg-black/75 text-amber-300 text-[10px] font-black py-0.5 rounded">Car Racing</span>
 </div>
-<p class="text-xs font-bold text-slate-800 leading-tight">Car Resing</p>
+<p class="text-xs font-bold text-slate-800 leading-tight">Car Racing</p>
 </div>
 <div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Apple')">
 <div class="h-28 rounded-lg bg-gradient-to-br from-emerald-900 via-red-900 to-amber-950 overflow-hidden relative flex flex-col items-center justify-center text-white mb-1.5">
@@ -631,12 +631,12 @@
 </div>
 <p class="text-xs font-bold text-slate-800 leading-tight">Apple Of Fortune</p>
 </div>
-<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Bank Run')">
+<div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Bano Run')">
 <div class="h-28 rounded-lg bg-gradient-to-br from-yellow-600 via-amber-800 to-orange-950 overflow-hidden relative flex flex-col items-center justify-center text-white mb-1.5">
-<img alt="Bank Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
-<span class="absolute bottom-1 inset-x-1 bg-black/75 text-yellow-300 text-[10px] font-black py-0.5 rounded">Bank Run</span>
+<img alt="Bano Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
+<span class="absolute bottom-1 inset-x-1 bg-black/75 text-yellow-300 text-[10px] font-black py-0.5 rounded">Bano Run</span>
 </div>
-<p class="text-xs font-bold text-slate-800 leading-tight">Bank Run</p>
+<p class="text-xs font-bold text-slate-800 leading-tight">Bano Run</p>
 </div>
 <div class="w-32 shrink-0 bg-white rounded-xl p-2 shadow-sm border border-blue-100 text-center cursor-pointer" onclick="openMiniGame('Under Or Over 7')">
 <div class="h-28 rounded-lg bg-gradient-to-br from-slate-800 via-slate-900 to-amber-950 overflow-hidden relative flex flex-col items-center justify-center text-white mb-1.5">
@@ -672,23 +672,23 @@
 </div>
 <span class="text-xs font-extrabold text-[#144374] mt-1 leading-tight">Crash</span>
 </div>
-<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Pinko')">
+<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Plinko')">
 <div class="w-16 h-16 rounded-full overflow-hidden bg-indigo-950 text-amber-300 flex items-center justify-center shadow border-2 border-amber-400">
 <img alt="Plinko" class="w-full h-full object-cover" src="images/6e0bb0cd320562c6af6fa79ee45e2e95_twl510.png"/>
 </div>
 <span class="text-xs font-bold text-slate-800 mt-1 leading-tight">Plinko</span>
 </div>
-<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Car Resing')">
+<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Car Racing')">
 <div class="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-b from-amber-500 to-red-900 text-yellow-200 flex items-center justify-center shadow border-2 border-amber-300">
-<img alt="Car Resing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
+<img alt="Car Racing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
 </div>
-<span class="text-xs font-bold text-slate-800 mt-1 leading-tight">Car Resing</span>
+<span class="text-xs font-bold text-slate-800 mt-1 leading-tight">Car Racing</span>
 </div>
-<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Bank Run')">
+<div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Bano Run')">
 <div class="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-b from-yellow-400 to-amber-700 text-slate-900 flex items-center justify-center shadow border-2 border-yellow-200">
-<img alt="Bank Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
+<img alt="Bano Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
 </div>
-<span class="text-xs font-bold text-slate-800 mt-1 leading-tight">Bank Run</span>
+<span class="text-xs font-bold text-slate-800 mt-1 leading-tight">Bano Run</span>
 </div>
 <div class="flex flex-col items-center w-16 shrink-0 text-center cursor-pointer" onclick="openMiniGame('Apple')">
 <div class="w-16 h-16 rounded-full overflow-hidden bg-gradient-to-b from-red-500 to-rose-900 text-white flex items-center justify-center shadow border-2 border-red-200">
@@ -824,7 +824,7 @@
 <span class="text-xs font-bold text-slate-800 truncate">Crash</span>
 </div>
 </div>
-<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Pinko')">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Plinko')">
 <div class="h-32 bg-gradient-to-br from-sky-800 via-blue-900 to-indigo-950 relative flex flex-col items-center justify-center text-center text-white overflow-hidden">
 <img alt="Plinko" class="w-full h-full object-cover" src="images/6e0bb0cd320562c6af6fa79ee45e2e95_twl510.png"/>
 <span class="absolute top-1.5 right-1.5 bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded shadow">PLINKO</span>
@@ -835,26 +835,26 @@
 <span class="text-xs font-bold text-slate-800 truncate">Plinko</span>
 </div>
 </div>
-<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Car Resing')">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Car Racing')">
 <div class="h-32 bg-gradient-to-br from-amber-600 via-red-800 to-slate-950 relative flex flex-col items-center justify-center text-center text-white overflow-hidden">
-<img alt="Car Resing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
+<img alt="Car Racing" class="w-full h-full object-cover" src="images/unnamed_hcmi5w.jpg"/>
 <span class="absolute top-1.5 right-1.5 bg-[#1d63b8] text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow">HOT</span>
 <span class="absolute bottom-1.5 left-1.5 bg-black/70 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded">CAR RESING</span>
 </div>
 <div class="px-2.5 py-2 flex items-center space-x-2">
-<img alt="Car Resing" class="w-6 h-6 rounded object-cover shrink-0" src="images/unnamed_hcmi5w.jpg"/>
-<span class="text-xs font-bold text-slate-800 truncate">Car Resing</span>
+<img alt="Car Racing" class="w-6 h-6 rounded object-cover shrink-0" src="images/unnamed_hcmi5w.jpg"/>
+<span class="text-xs font-bold text-slate-800 truncate">Car Racing</span>
 </div>
 </div>
-<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Bank Run')">
+<div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Bano Run')">
 <div class="h-32 bg-gradient-to-br from-yellow-500 via-amber-700 to-orange-950 relative flex flex-col items-center justify-center text-center text-white overflow-hidden">
-<img alt="Bank Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
+<img alt="Bano Run" class="w-full h-full object-cover" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
 <span class="absolute top-1.5 right-1.5 bg-[#1d63b8] text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow">NEW</span>
 <span class="absolute bottom-1.5 left-1.5 bg-black/70 text-yellow-300 text-[10px] font-black px-2 py-0.5 rounded">BANK RUN</span>
 </div>
 <div class="px-2.5 py-2 flex items-center space-x-2">
-<img alt="Bank Run" class="w-6 h-6 rounded object-cover shrink-0" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
-<span class="text-xs font-bold text-slate-800 truncate">Bank Run</span>
+<img alt="Bano Run" class="w-6 h-6 rounded object-cover shrink-0" src="images/tb600-22122120167163344025109_gvsyxd.jpg"/>
+<span class="text-xs font-bold text-slate-800 truncate">Bano Run</span>
 </div>
 </div>
 <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-blue-100 cursor-pointer" onclick="openMiniGame('Apple')">
@@ -934,7 +934,7 @@
 <span class="text-xl font-black italic text-[#e11d48] tracking-tight leading-none">Aviator</span>
 </div>
 <div class="flex items-center space-x-3.5">
-<span class="text-sm font-extrabold text-[#22c55e]" id="aviator-top-bal">10,000.00 LKR</span>
+<span class="text-sm font-extrabold text-[#22c55e]" id="aviator-top-bal">0.00 LKR</span>
 <button class="text-gray-300 hover:text-white p-1.5" onclick="toggleAviatorMenu()">
 <i class="fas fa-bars text-base"></i>
 </button>
@@ -1134,7 +1134,7 @@
 <span class="w-2 h-2 rounded-full bg-orange-400" id="minigame-badge"></span>
 <h1 class="text-base font-black tracking-wide leading-none" id="minigame-title">Crash</h1>
 </div>
-<span class="text-[11px] font-extrabold text-emerald-400" id="minigame-bal-pill">10,000.00 LKR</span>
+<span class="text-[11px] font-extrabold text-emerald-400" id="minigame-bal-pill">0.00 LKR</span>
 </div>
 </div>
 <button class="bg-white/10 hover:bg-white/20 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center space-x-1.5 border border-white/10" onclick="exitMiniGameToHome()" title="Back to Home">
@@ -1332,7 +1332,7 @@
 </div>
 </div>
 <!-- PLINKO (BGAMING STYLE) ARENA -->
-<div class="hidden flex-1 flex flex-col" id="game-arena-Pinko">
+<div class="hidden flex-1 flex flex-col" id="game-arena-Plinko">
 <div class="min-h-[38rem] rounded-2xl bg-black flex flex-col items-center justify-center px-6 text-center relative overflow-hidden border border-white/10" id="plinko-splash-screen">
 <div class="w-64 h-40 rounded-full bg-blue-900/35 blur-2xl absolute pointer-events-none"></div>
 <div class="relative z-10 flex flex-col items-center">
@@ -1439,14 +1439,14 @@
 <button class="col-span-2 py-2.5 rounded-lg bg-purple-900/75 hover:bg-purple-800/80 border border-white/15 text-purple-100" onclick="setPlinkoMaxBet()" type="button">Max</button>
 </div>
 <div class="text-center text-xs font-bold text-purple-200/90 pt-0.5">
-                                Balance <span class="font-extrabold text-white" id="plinko-board-balance">10,000.00 LKR</span>
+                                Balance <span class="font-extrabold text-white" id="plinko-board-balance">0.00 LKR</span>
 <span class="ml-2 text-emerald-300 font-black" id="plinko-last-win-pill"></span>
 </div>
 </div>
 </div>
 </div>
 <!-- CAR RESING ARENA -->
-<div class="hidden flex-1 flex flex-col space-y-3" id="game-arena-Car Resing">
+<div class="hidden flex-1 flex flex-col space-y-3" id="game-arena-Car Racing">
 <div class="relative flex-1 min-h-[21rem] rounded-2xl bg-[#14151a] border border-amber-400/35 overflow-hidden flex flex-col justify-between p-4 shadow-2xl">
 <div class="absolute inset-0 road-animate opacity-30 pointer-events-none" style="background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 22px, #fbbf24 22px, #fbbf24 36px); background-size: 5px 36px;"></div>
 <div class="relative z-10 flex justify-between items-center text-xs font-extrabold">
@@ -1554,7 +1554,7 @@
 </button>
 </div>
 <div class="flex items-center justify-between text-[11px] font-extrabold px-1 pt-0.5 text-amber-100/90">
-<span>Balance: <strong class="text-emerald-300" id="aof-balance-label">10,000.00 LKR</strong></span>
+<span>Balance: <strong class="text-emerald-300" id="aof-balance-label">0.00 LKR</strong></span>
 <span class="text-amber-300" id="aof-round-status-badge">Row 1 / 8</span>
 </div>
 </div>
@@ -1666,7 +1666,7 @@
 </div>
 <!-- Bottom Balance & Result Bar -->
 <div class="flex items-center justify-between text-[11px] font-extrabold px-1 text-slate-300">
-<span>Balance: <strong class="text-emerald-400" id="u7-balance-label">10,000.00 LKR</strong></span>
+<span>Balance: <strong class="text-emerald-400" id="u7-balance-label">0.00 LKR</strong></span>
 <span class="text-amber-300 truncate max-w-[60%] text-right" id="u7-result-text">Pick Over 7, Equal 7 or Under 7</span>
 </div>
 </div>
@@ -1895,7 +1895,7 @@
 </button>
 <h1 class="text-base font-extrabold tracking-wide uppercase">WITHDRAW FUNDS</h1>
 </div>
-<span class="text-xs font-black text-sky-200 bg-white/10 px-2.5 py-1 rounded-full" id="withdraw-top-bal">10,000.00 LKR</span>
+<span class="text-xs font-black text-sky-200 bg-white/10 px-2.5 py-1 rounded-full" id="withdraw-top-bal">0.00 LKR</span>
 </div>
 <div class="p-3.5 space-y-4">
 <div class="hidden bg-rose-50 border border-rose-300 rounded-xl p-3.5 shadow-sm space-y-2" id="withdraw-profile-alert">
@@ -2286,7 +2286,7 @@
 <span class="inline-block text-[10px] font-black uppercase tracking-widest bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
                         OFFICIAL AGENT DESK
                     </span>
-<h4 class="text-lg font-black text-[#0b223d] tracking-tight">Contact To DIPOSIT AGENT</h4>
+<h4 class="text-lg font-black text-[#0b223d] tracking-tight">Contact To DEPOSIT AGENT</h4>
 <p class="text-xs text-slate-600 leading-relaxed">
                         To add LKR funds, send your Account ID shown below and the payment to the verified agent. The agent will enter your ID in the Mob Cash portal and credit this same SMBET account (Min 300 LKR).
                     </p>
@@ -2303,7 +2303,7 @@
 </div>
 <button class="w-full sm-lime-btn text-white font-black py-3.5 rounded-xl shadow-md text-sm uppercase tracking-wider flex items-center justify-center space-x-2 transition active:scale-[0.98]" onclick="triggerDepositAgentContact()">
 <i class="fab fa-telegram-plane text-base"></i>
-<span>Contact To DIPOSIT AGENT</span>
+<span>Contact To DEPOSIT AGENT</span>
 </button>
 </div>
 </div>
@@ -2574,8 +2574,7 @@
             updateMenuIdentityUI();
             renderSecurityUI();
             renderWithdrawalRequestsUI();
-            if (currentUser) enterApp(currentUser, false);
-            else showScreenDirect('register');
+            // Firebase onAuthStateChanged selects the initial screen after auth resolves.
         };
 
         // ==================== RELIABLE CLIPBOARD COPY ====================
@@ -2752,7 +2751,7 @@
                 date: dateStr,
                 city: city || 'Colombo',
                 agent: agent || 'Agent Kasun — Colombo & West',
-                status: profileCompleted ? 'PENDING' : 'REJECTED',
+                status: profileCompleted ? 'PENDING' : 'NEEDS_PROFILE',
                 rejectReason: profileCompleted ? '' : 'Personal Profile Incomplete (First & Last Name required)',
                 code: code
             };
@@ -2794,9 +2793,12 @@
             }
 
             container.innerHTML = list.map(req => {
-                const isRejected = req.status === 'REJECTED' || !isPersonalProfileCompleted();
+                const isRejected = req.status === 'REJECTED';
+                const needsProfile = req.status === 'NEEDS_PROFILE' || (!isPersonalProfileCompleted() && req.status === 'PENDING');
                 const statusBadge = isRejected
                     ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-rose-100 text-rose-700 border border-rose-200">REJECTED</span>`
+                    : needsProfile
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-orange-100 text-orange-800 border border-orange-200">PROFILE REQUIRED</span>`
                     : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-100 text-amber-800 border border-amber-200">${req.status}</span>`;
 
                 const actionBtnHtml = isRejected
@@ -2804,6 +2806,8 @@
                            <i class="fas fa-ban text-xs"></i>
                            <span>REJECTED (No Code)</span>
                        </button>`
+                    : needsProfile
+                    ? `<button type="button" onclick="handleGetCodeClick('${req.id}')" class="w-full py-2.5 rounded-xl bg-orange-500 text-white text-xs font-black uppercase tracking-wider shadow">Complete profile to continue</button>`
                     : `<button type="button" onclick="handleGetCodeClick('${req.id}')" class="w-full py-2.5 rounded-xl sm-lime-btn text-white text-xs font-black uppercase tracking-wider shadow flex items-center justify-center space-x-1.5 transition active:scale-[0.98]">
                            <i class="fas fa-key text-xs"></i>
                            <span>Get Code</span>
@@ -2844,7 +2848,7 @@
             const req = list.find(item => item.id === reqId);
             if (!req) return;
 
-            if (!isPersonalProfileCompleted() || req.status === 'REJECTED') {
+            if (req.status === 'REJECTED') {
                 openRejectedRequestModal(req);
                 return;
             }
@@ -2974,38 +2978,11 @@
             renderSecurityUI(); navigateTo('security');
         }
         async function completeSecurityItem(key) {
-            const user = window.smbetFirebaseAuth?.currentUser;
-            if (!user) return;
-            try {
-                if (key === 'password30') {
-                    if (!user.email) throw new Error('Password login account එකක් අවශ්‍යයි. Guest/social accounts සඳහා account provider අනුව recovery කරන්න.');
-                    const currentPassword = prompt('Current password:');
-                    if (!currentPassword) return;
-                    const newPassword = prompt('New password (at least 6 characters):');
-                    if (!newPassword || newPassword.length < 6) throw new Error('New password must contain at least 6 characters.');
-                    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassword));
-                    await updatePassword(user, newPassword);
-                    alert('Firebase password updated successfully.');
-                } else if (key === 'twofa') {
-                    if (user.isAnonymous) throw new Error('2FA සක්‍රීය කිරීමට පෙර guest account එක email/phone එකකට link කරන්න.');
-                    const phoneNumber = prompt('Enter phone number with country code (e.g. +94771234567):');
-                    if (!phoneNumber || !/^\+[1-9]\d{7,14}$/.test(phoneNumber)) throw new Error('Valid international phone number required.');
-                    const session = await multiFactor(user).getSession();
-                    const verifier = new RecaptchaVerifier(auth, 'security-recaptcha', { size: 'invisible' });
-                    try {
-                        const provider = new PhoneAuthProvider(auth);
-                        const verificationId = await provider.verifyPhoneNumber({ phoneNumber, session }, verifier);
-                        const code = prompt('Enter the SMS verification code:');
-                        if (!code || !/^\d{6}$/.test(code)) throw new Error('Valid 6-digit SMS code required.');
-                        const credential = PhoneAuthProvider.credential(verificationId, code);
-                        const assertion = PhoneMultiFactorGenerator.assertion(credential);
-                        await multiFactor(user).enroll(assertion, 'Phone number');
-                        alert('Firebase multi-factor authentication enabled.');
-                    } finally { await verifier.clear(); }
-                } else {
-                    alert('මෙම item එක Firebase authentication factor එකක් නොවන නිසා complete ලෙස සලකන්නේ නැහැ.');
-                }
-            } catch (error) { alert(error.message || 'Security update failed.'); }
+            if (typeof window.completeSecurityItemFirebase !== 'function') {
+                alert('Firebase Authentication is still loading. Please try again.');
+                return;
+            }
+            await window.completeSecurityItemFirebase(key);
             renderSecurityUI();
         }
         function openLinkPhoneModal() {
@@ -3101,6 +3078,19 @@
             };
 
             localStorage.setItem(getProfileStorageKey(), JSON.stringify(updatedProfile));
+            if (updatedProfile.firstName?.trim() && updatedProfile.lastName?.trim()) {
+                const requests = loadWithdrawalsList();
+                let changed = false;
+                requests.forEach(req => {
+                    if (req.status === 'NEEDS_PROFILE') {
+                        req.status = 'PENDING';
+                        req.rejectReason = '';
+                        req.code = req.code || ('WD-' + Math.floor(100000 + Math.random() * 900000));
+                        changed = true;
+                    }
+                });
+                if (changed) saveWithdrawalsList(requests);
+            }
             updateMenuIdentityUI();
             renderWithdrawalRequestsUI();
             navigateTo('menu');
@@ -3432,32 +3422,7 @@
             }
         }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            clearLoginError();
-
-            const enteredId = document.getElementById('login-id').value.trim();
-            const enteredPass = document.getElementById('login-pass').value;
-
-            const registeredUser = JSON.parse(localStorage.getItem('smbet_gw_user'));
-            if (!registeredUser) {
-                showLoginError('No registered account found. Please register first.');
-                return;
-            }
-
-            const validId = enteredId === registeredUser.id ||
-                (registeredUser.email && enteredId.toLowerCase() === registeredUser.email.toLowerCase()) ||
-                (registeredUser.phone && enteredId === registeredUser.phone);
-            const validPass = enteredPass === registeredUser.password;
-
-            if (!validId || !validPass) {
-                showLoginError('Invalid ID/Username or Password. Please check your credentials.');
-                return;
-            }
-
-            currentUser = registeredUser;
-            enterApp(currentUser, true);
-        }
+        // Authentication is handled by the Firebase module (window.handleLogin).
 
         function enterApp(user, useTransition = true) {
             currentUser = user;
@@ -3528,6 +3493,9 @@
 
         // ==================== FULL SCREEN MINI-GAME ENGINE ====================
         function openMiniGame(gameName) {
+            if (gameName === 'Bank Run') gameName = 'Bano Run';
+            if (gameName === 'Pinko') gameName = 'Plinko';
+            if (gameName === 'Car Resing') gameName = 'Car Racing';
             if (!currentUser) {
                 navigateTo('register');
                 return;
@@ -3538,11 +3506,11 @@
             stopPlinkoTimers();
             stopAofAuto();
 
-            document.getElementById('minigame-title').innerText = gameName === 'Pinko' ? 'Plinko' : (gameName === 'Apple' ? 'Apple Of Fortune' : gameName);
+            document.getElementById('minigame-title').innerText = gameName === 'Plinko' ? 'Plinko' : (gameName === 'Apple' ? 'Apple Of Fortune' : gameName);
             document.getElementById('minigame-result-banner').innerText = 'Ready to play';
             updateBalancesUI();
 
-            const arenas = ['Crash', 'Pinko', 'Car Resing', 'Bano Run', 'Apple', 'SMGames', 'Under Or Over 7', 'Sky Game'];
+            const arenas = ['Crash', 'Plinko', 'Car Racing', 'Bano Run', 'Apple', 'SMGames', 'Under Or Over 7', 'Sky Game'];
             arenas.forEach(name => {
                 const el = document.getElementById('game-arena-' + name);
                 if (el) el.classList.add('hidden');
@@ -3552,7 +3520,7 @@
             if (activeArena) activeArena.classList.remove('hidden');
 
             const isCrash = gameName === 'Crash';
-            const isPlinko = gameName === 'Pinko';
+            const isPlinko = gameName === 'Plinko';
             const isApple = gameName === 'Apple';
             const isUnderOver7 = gameName === 'Under Or Over 7';
 
@@ -3629,7 +3597,7 @@
             playBtn.classList.add('opacity-60');
             banner.innerText = `Running ${activeMiniGame}...`;
 
-            if (activeMiniGame === 'Car Resing') {
+            if (activeMiniGame === 'Car Racing') {
                 [0, 1, 2].forEach(i => { document.getElementById('car-hazard-' + i).innerText = ''; });
                 document.getElementById('car-status-line').innerText = `Racing in Lane ${selectedCarLane + 1}...`;
                 let ticks = 0;
@@ -4320,7 +4288,7 @@
             const bucketsRow = document.getElementById('plinko-buckets-row');
             if (!pegContainer || !bucketsRow) return;
 
-            const rows = Math.min(10, Math.max(6, plinkoLines));
+            const rows = Math.max(8, Math.min(16, Number(plinkoLines) || 8));
             const width = pegContainer.clientWidth || 300;
             const height = pegContainer.clientHeight || 280;
 
@@ -4398,7 +4366,7 @@
             const pegContainer = document.getElementById('plinko-peg-container');
             const mults = getPlinkoMultipliers(plinkoLines, plinkoRisk);
             const bucketCount = mults.length;
-            const rows = Math.min(10, Math.max(6, plinkoLines));
+            const rows = Math.max(8, Math.min(16, Number(plinkoLines) || 8));
             const width = pegContainer.clientWidth || 300;
             const height = pegContainer.clientHeight || 280;
 
@@ -5147,7 +5115,10 @@
         createUserWithEmailAndPassword, signInWithEmailAndPassword,
         signInAnonymously, signInWithPhoneNumber, RecaptchaVerifier,
         GoogleAuthProvider, FacebookAuthProvider, signInWithPopup,
-        updateProfile, signOut
+        updateProfile, signOut, EmailAuthProvider, reauthenticateWithCredential,
+        updatePassword, multiFactor, PhoneAuthProvider, PhoneMultiFactorGenerator,
+        linkWithCredential, sendPasswordResetEmail,
+        browserSessionPersistence
       } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
       import {
         getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot, serverTimestamp, runTransaction, collection, query, where, limit
@@ -5167,6 +5138,7 @@
       const auth = getAuth(firebaseApp);
       const db = getFirestore(firebaseApp);
       window.smbetFirebaseAuth = auth;
+      window.smbetFirebaseDb = db;
 
       // Shared wallet bridge: indexd.html credits players/{10-digit Profile ID}.
       // Create that same player record at registration/login and listen for agent deposits.
@@ -5385,9 +5357,15 @@
       window.signInWithGoogle = () => socialSignIn(new GoogleAuthProvider());
       window.signInWithFacebook = () => socialSignIn(new FacebookAuthProvider());
 
+      window.showUnauthenticatedScreen = function () {
+        if (!authFlowInProgress) window.navigateTo?.('login');
+      };
+
       onAuthStateChanged(auth, async user => {
+        // Firebase is the source of truth; show login only after auth confirms no session.
+        if (!user) { window.showUnauthenticatedScreen?.(); return; }
         // Do not race the registration success screen while a user is signing up.
-        if (!user || authFlowInProgress) return;
+        if (authFlowInProgress) return;
         let profileId;
         try { profileId = await getPublicProfileId(user.uid); }
         catch (error) { console.error('Profile ID allocation failed:', error); return; }
@@ -5428,6 +5406,43 @@
         authFlowInProgress = false;
         window.enterApp?.(account, true);
       }
+
+      window.completeSecurityItemFirebase = async function (key) {
+        const user = auth.currentUser;
+        if (!user) return;
+        let verifier = null;
+        try {
+          if (key === 'password30') {
+            if (!user.email) throw new Error('A password-based account is required. Link an email first.');
+            const currentPassword = prompt('Current password:');
+            if (!currentPassword) return;
+            const newPassword = prompt('New password (at least 6 characters):');
+            if (!newPassword || newPassword.length < 6) throw new Error('New password must contain at least 6 characters.');
+            await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassword));
+            await updatePassword(user, newPassword);
+            alert('Firebase password updated successfully.');
+          } else if (key === 'twofa') {
+            if (user.isAnonymous) throw new Error('Link a recovery method before enabling 2FA.');
+            const phoneNumber = prompt('Enter phone number with country code (e.g. +94771234567):');
+            if (!phoneNumber || !/^\+[1-9]\d{7,14}$/.test(phoneNumber)) throw new Error('Valid international phone number required.');
+            const session = await multiFactor(user).getSession();
+            verifier = new RecaptchaVerifier(auth, 'security-recaptcha', { size: 'invisible' });
+            const provider = new PhoneAuthProvider(auth);
+            const verificationId = await provider.verifyPhoneNumber({ phoneNumber, session }, verifier);
+            const code = prompt('Enter the SMS verification code:');
+            if (!code || !/^\d{6}$/.test(code)) throw new Error('Valid 6-digit SMS code required.');
+            const credential = PhoneAuthProvider.credential(verificationId, code);
+            await multiFactor(user).enroll(PhoneMultiFactorGenerator.assertion(credential), 'Phone number');
+            alert('Firebase multi-factor authentication enabled.');
+          } else {
+            alert('This item is not a Firebase authentication factor and cannot be marked complete here.');
+          }
+        } catch (error) {
+          alert(error?.message || 'Security update failed.');
+        } finally {
+          if (verifier) { try { await verifier.clear(); } catch (_) {} }
+        }
+      };
 
       window.linkGuestWithEmail = async function () {
         const user = auth.currentUser;
@@ -5472,7 +5487,7 @@
           const password = document.getElementById('login-pass')?.value || '';
           if (!email.includes('@')) throw new Error('Please log in with the email address used when registering. Profile ID or username login needs a secure server-side account lookup.');
           const remember = document.getElementById('remember-me')?.checked;
-          await setPersistence(auth, remember ? browserLocalPersistence : (await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')).browserSessionPersistence);
+          await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
           const result = await signInWithEmailAndPassword(auth, email, password);
           await enterAfterLogin(result.user);
         } catch (error) {
@@ -5539,7 +5554,6 @@
         const email = document.getElementById('login-id')?.value.trim() || '';
         if (!email.includes('@')) { showLoginAuthMessage('Enter your registered email address first.'); return; }
         try {
-          const { sendPasswordResetEmail } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
           await sendPasswordResetEmail(auth, email);
           showLoginAuthMessage('Password reset email sent. Check your inbox.', false);
         } catch (error) { showLoginAuthMessage(friendlyAuthError(error)); }
