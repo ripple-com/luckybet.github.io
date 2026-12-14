@@ -1677,6 +1677,20 @@
 </div>
 </div>
 </div>
+<div class="grid grid-cols-3 gap-2 my-3">
+  <div class="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-center">
+    <div class="text-[11px] font-bold text-rose-400">LOST</div>
+    <div id="ui-lost" class="text-sm font-black text-rose-300">0.00 LKR</div>
+  </div>
+  <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-center">
+    <div class="text-[11px] font-bold text-emerald-400">WIN</div>
+    <div id="ui-win" class="text-sm font-black text-emerald-300">0.00 LKR</div>
+  </div>
+  <div class="p-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-center">
+    <div class="text-[11px] font-bold text-cyan-400">PROFIT</div>
+    <div id="ui-profit" class="text-sm font-black text-cyan-300">0.00 LKR</div>
+  </div>
+</div>
 <!-- CAR RESING ARENA -->
 <div class="hidden flex-1 flex flex-col space-y-3" id="game-arena-Car Racing">
 <div class="relative flex-1 min-h-[21rem] rounded-2xl bg-[#14151a] border border-amber-400/35 overflow-hidden flex flex-col justify-between p-4 shadow-2xl">
@@ -2588,6 +2602,19 @@
         const DEFAULT_STARTING_BALANCE = 0.00;
         let currentRegTab = 'oneclick'; window.currentRegTab = currentRegTab;
         let currentUser = null; window.setCurrentUserFromFirebase = (user) => { currentUser = user; window.currentUser = user; };
+        function saveCurrentUserBalance() {
+            if (!currentUser) return;
+            currentUser.balance = Number(currentUser.balance) || 0;
+            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
+            const save = window.persistPlayerBalanceToFirebase;
+            if (typeof save === 'function') {
+                save(currentUser.balance).catch(error => {
+                    console.error('Player balance Firestore sync failed:', error);
+                    showNotFoundCard('Balance sync failed. Please check your connection.');
+                });
+            }
+            updateBalancesUI();
+        }
         window.applyRemotePlayerBalance = (balance, profileId) => {
             if (!currentUser || String(currentUser.id) !== String(profileId)) return;
             currentUser.balance = Number(balance);
@@ -3753,8 +3780,7 @@
                 return;
             }
             currentUser.balance = parseFloat((currentUser.balance - stake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
             showNotFoundCard(`Sports Bet (${selection} @ ${odds})`);
         }
 
@@ -3855,8 +3881,7 @@
 
             miniGameBusy = true;
             currentUser.balance = parseFloat((currentUser.balance - stake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             const banner = document.getElementById('minigame-result-banner');
             const playBtn = document.getElementById('minigame-play-btn');
@@ -3882,8 +3907,7 @@
                             const mult = parseFloat((1.4 + Math.random() * 1.4).toFixed(2));
                             const win = parseFloat((stake * mult).toFixed(2));
                             currentUser.balance = parseFloat((currentUser.balance + win).toFixed(2));
-                            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                            updateBalancesUI();
+                            saveCurrentUserBalance();
                             document.getElementById('car-mult-badge').innerText = mult.toFixed(2) + 'x';
                             document.getElementById('car-status-line').innerText = `Clear lane! Won ${win.toFixed(2)} LKR (${mult.toFixed(2)}x)`;
                             banner.innerText = `Won ${win.toFixed(2)} LKR!`;
@@ -3908,8 +3932,7 @@
                             const finalM = parseFloat((1.5 + Math.random() * 1.6).toFixed(2));
                             const win = parseFloat((stake * finalM).toFixed(2));
                             currentUser.balance = parseFloat((currentUser.balance + win).toFixed(2));
-                            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                            updateBalancesUI();
+                            saveCurrentUserBalance();
                             document.getElementById('bano-status-line').innerText = `Finished dash! Won ${win.toFixed(2)} LKR (${finalM.toFixed(2)}x)`;
                             banner.innerText = `Won ${win.toFixed(2)} LKR!`;
                         } else {
@@ -3941,8 +3964,7 @@
                         if (mult > 0) {
                             const win = parseFloat((stake * mult).toFixed(2));
                             currentUser.balance = parseFloat((currentUser.balance + win).toFixed(2));
-                            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                            updateBalancesUI();
+                            saveCurrentUserBalance();
                             document.getElementById('smgames-mult-badge').innerText = mult.toFixed(2) + 'x';
                             document.getElementById('smgames-status-line').innerText = `Matched! Won ${win.toFixed(2)} LKR`;
                             banner.innerText = `Won ${win.toFixed(2)} LKR!`;
@@ -3968,8 +3990,7 @@
                         if (won) {
                             const win = parseFloat((stake * m).toFixed(2));
                             currentUser.balance = parseFloat((currentUser.balance + win).toFixed(2));
-                            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                            updateBalancesUI();
+                            saveCurrentUserBalance();
                             document.getElementById('sky-status-line').innerText = `Cloud boost at ${m.toFixed(2)}x! Won ${win.toFixed(2)} LKR`;
                             banner.innerText = `Won ${win.toFixed(2)} LKR!`;
                         } else {
@@ -4103,8 +4124,7 @@
 
             u7Rolling = true;
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) - u7Stake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             const d1El = document.getElementById('u7-die-1');
             const d2El = document.getElementById('u7-die-2');
@@ -4143,8 +4163,7 @@
                         const mult = U7_ODDS[u7Choice];
                         const payout = parseFloat((u7Stake * mult).toFixed(2));
                         currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-                        localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
+                        saveCurrentUserBalance();
 
                         document.getElementById('u7-header-status').innerText = `WON ${payout.toFixed(2)} LKR! (Sum ${sum})`;
                         document.getElementById('u7-result-text').innerText = `Dice ${u7Die1}+${u7Die2}=${sum} • Won ${payout.toFixed(2)} LKR`;
@@ -4259,8 +4278,7 @@
             }
 
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) - aofStake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             aofActive = true;
             aofCurrentRow = 0;
@@ -4307,8 +4325,7 @@
                 if (rowIdx === AOF_ROW_MULTS.length - 1) {
                     aofActive = false;
                     currentUser.balance = parseFloat((parseFloat(currentUser.balance) + potentialWin).toFixed(2));
-                    localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                    updateBalancesUI();
+                    saveCurrentUserBalance();
                     setAofMainButtonTakeMode(false);
                     document.getElementById('aof-top-banner-text').innerText = `TOP x${mult.toFixed(2)}! Won ${potentialWin.toFixed(2)} LKR`;
                     document.getElementById('aof-round-status-badge').innerText = 'Completed 8 / 8';
@@ -4341,8 +4358,7 @@
             const payout = parseFloat((aofStake * mult).toFixed(2));
 
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             aofActive = false;
             setAofMainButtonTakeMode(false);
@@ -4627,8 +4643,7 @@
             }
 
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             const pegContainer = document.getElementById('plinko-peg-container');
             const mults = getPlinkoMultipliers(plinkoLines, plinkoRisk);
@@ -4668,8 +4683,7 @@
 
                     if (payout > 0) {
                         currentUser.balance = parseFloat((parseFloat(currentUser.balance) + payout).toFixed(2));
-                        localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
+                        saveCurrentUserBalance();
                     }
 
                     plinkoLastWin = payout;
@@ -4808,8 +4822,7 @@
                     const desired = parseFloat(document.getElementById('crash-amt-' + slot).value) || 200;
                     if (desired >= 20 && parseFloat(currentUser.balance) >= desired) {
                         currentUser.balance = parseFloat((parseFloat(currentUser.balance) - desired).toFixed(2));
-                        localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                        updateBalancesUI();
+                        saveCurrentUserBalance();
                         st.activeAmt = desired;
                         recordCrashBetHistory(desired, 'AUTO');
                     }
@@ -4863,8 +4876,7 @@
             const st = crashSlots[slot];
             if (st.queuedAmt !== null && currentUser) {
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) + st.queuedAmt).toFixed(2));
-                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
+                saveCurrentUserBalance();
                 st.queuedAmt = null;
             }
             st.auto = false;
@@ -4917,8 +4929,7 @@
             if (crashPhase === 'flying' && st.activeAmt && !st.cashed) {
                 const winAmt = parseFloat((st.activeAmt * crashMult).toFixed(2));
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) + winAmt).toFixed(2));
-                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
+                saveCurrentUserBalance();
 
                 st.cashed = true;
                 crashTotalWinsSum = parseFloat((crashTotalWinsSum + winAmt).toFixed(2));
@@ -4931,8 +4942,7 @@
 
             if (st.queuedAmt !== null) {
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) + st.queuedAmt).toFixed(2));
-                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
+                saveCurrentUserBalance();
                 st.queuedAmt = null;
                 renderCrashSlotButton(slot);
                 return;
@@ -4949,8 +4959,7 @@
             }
 
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) - stake).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             st.queuedAmt = stake;
             crashBetsCountNum += 1;
@@ -5278,8 +5287,7 @@
             if (b && b.status === 'active' && avPhase === 'flying') {
                 const winAmt = parseFloat((b.amount * avMult).toFixed(2));
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) + winAmt).toFixed(2));
-                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
+                saveCurrentUserBalance();
 
                 const totWinEl = document.getElementById('av-total-win-lkr');
                 const curTot = parseFloat(totWinEl.innerText.replace(/,/g, '')) || 307792.06;
@@ -5293,8 +5301,7 @@
 
             if (b && b.status === 'queued') {
                 currentUser.balance = parseFloat((parseFloat(currentUser.balance) + b.amount).toFixed(2));
-                localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-                updateBalancesUI();
+                saveCurrentUserBalance();
                 avBets[box] = null;
                 renderAvBoxButton(box);
                 return;
@@ -5308,8 +5315,7 @@
             }
 
             currentUser.balance = parseFloat((parseFloat(currentUser.balance) - amt).toFixed(2));
-            localStorage.setItem('smbet_gw_user', JSON.stringify(currentUser));
-            updateBalancesUI();
+            saveCurrentUserBalance();
 
             if (avPhase === 'crashed') {
                 avBets[box] = { amount: amt, status: 'queued' };
@@ -5373,6 +5379,55 @@
             }
             document.getElementById('aviator-history-modal').classList.remove('hidden');
         }
+        const GAME_STATS_WORKER_URL = "https://smbet-game-stats.sathsaratechnic2006.workers.dev/";
+
+let gameStats = {
+  totalWin: 0,
+  totalLost: 0,
+  profit: 0,
+};
+
+function renderGameStatsUI() {
+  const lostEl = document.getElementById("ui-lost");
+  const winEl = document.getElementById("ui-win");
+  const profitEl = document.getElementById("ui-profit");
+
+  if (lostEl) lostEl.textContent = `${Number(gameStats.totalLost || 0).toFixed(2)} LKR`;
+  if (winEl) winEl.textContent = `${Number(gameStats.totalWin || 0).toFixed(2)} LKR`;
+  if (profitEl) {
+    const p = Number(gameStats.profit || 0);
+    profitEl.textContent = `${p >= 0 ? "+" : ""}${p.toFixed(2)} LKR`;
+  }
+}
+
+async function settleGameRoundViaWorker({ currentBalance, stake, multiplier = 1, won = false }) {
+  const res = await fetch(GAME_STATS_WORKER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      currentBalance,
+      totalWin: gameStats.totalWin,
+      totalLost: gameStats.totalLost,
+      stake,
+      multiplier,
+      won,
+    }),
+  });
+
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.error || "Worker calculation failed");
+  }
+
+  gameStats.totalWin = data.totalWin;
+  gameStats.totalLost = data.totalLost;
+  gameStats.profit = data.profit;
+  renderGameStatsUI();
+
+  return data;
+}
+
+renderGameStatsUI();
     </script>
 <div id="security-recaptcha"></div>
 <script type="module">
@@ -5443,17 +5498,35 @@
         const user = auth.currentUser;
         if (!user) throw new Error('Please sign in before saving a withdrawal request.');
         if (!requestData?.id) throw new Error('Withdrawal request ID is missing.');
-        const ref = doc(userWithdrawalsRef(user.uid), String(requestData.id));
-        await runTransaction(db, async tx => {
-          const existing = await tx.get(ref);
-          if (existing.exists()) return; // Keep a submitted request immutable from the client.
-          tx.set(ref, {
+        const requestRef = doc(userWithdrawalsRef(user.uid), String(requestData.id));
+        const playerRef = doc(db, 'players', String(window.currentUser?.id || ''));
+        return await runTransaction(db, async tx => {
+          const requestSnap = await tx.get(requestRef);
+          const oldRequest = requestSnap.exists() ? requestSnap.data() : null;
+          const isNewPending = !oldRequest && requestData.status === 'PENDING';
+          const isProfileCompletion = oldRequest?.status === 'NEEDS_PROFILE' && requestData.status === 'PENDING';
+
+          if (oldRequest && !isProfileCompletion) return { saved: false, unchanged: true };
+
+          if (isNewPending || isProfileCompletion) {
+            const playerSnap = await tx.get(playerRef);
+            if (!playerSnap.exists()) throw new Error('Player wallet was not found.');
+            const balance = Number(playerSnap.data()?.balance);
+            const amount = Number(requestData.amount);
+            if (!Number.isFinite(balance) || !Number.isFinite(amount) || amount <= 0 || balance < amount) {
+              throw new Error('Insufficient Firestore wallet balance for this withdrawal.');
+            }
+            tx.update(playerRef, { balance: Number((balance - amount).toFixed(2)), updatedAt: serverTimestamp() });
+          }
+
+          tx.set(requestRef, {
             ...requestData,
             uid: user.uid,
             profileId: String(window.currentUser?.id || ''),
-            createdAt: serverTimestamp(),
+            createdAt: oldRequest?.createdAt || serverTimestamp(),
             updatedAt: serverTimestamp()
-          });
+          }, { merge: true });
+          return { saved: true, debited: isNewPending || isProfileCompletion };
         });
       };
 
@@ -5467,6 +5540,22 @@
       // Shared wallet bridge: indexd.html credits players/{10-digit Profile ID}.
       // Create that same player record at registration/login and listen for agent deposits.
       let playerWalletUnsubscribe = null;
+      let balanceWriteQueue = Promise.resolve();
+      window.persistPlayerBalanceToFirebase = function (targetBalance) {
+        const profileId = String(window.currentUser?.id || '');
+        if (!auth.currentUser || !/^\\d{10}$/.test(profileId)) return Promise.resolve();
+        const desired = Number(targetBalance);
+        if (!Number.isFinite(desired) || desired < 0) return Promise.reject(new Error('Invalid wallet balance.'));
+        balanceWriteQueue = balanceWriteQueue.then(async () => {
+          const playerRef = doc(db, 'players', profileId);
+          await runTransaction(db, async tx => {
+            const snap = await tx.get(playerRef);
+            if (!snap.exists()) throw new Error('Player wallet document does not exist.');
+            tx.update(playerRef, { balance: Number(desired.toFixed(2)), updatedAt: serverTimestamp() });
+          });
+        });
+        return balanceWriteQueue;
+      };
       window.connectPlayerWallet = async function (account) {
         if (!account?.id) return;
         if (playerWalletUnsubscribe) {
@@ -5484,8 +5573,19 @@
               balance: Number(account.balance) || 0,
               createdAt: serverTimestamp()
             });
-          } else if (existing.data()?.registered !== true) {
-            await updateDoc(playerRef, { registered: true, uid: account.uid || '' });
+          } else {
+            const playerData = existing.data() || {};
+            const storedBalance = Number(playerData.balance);
+            if (!Number.isFinite(storedBalance)) {
+              await updateDoc(playerRef, {
+                balance: Number(account.balance) || 0,
+                registered: true,
+                uid: account.uid || '',
+                updatedAt: serverTimestamp()
+              });
+            } else if (playerData.registered !== true) {
+              await updateDoc(playerRef, { registered: true, uid: account.uid || '' });
+            }
           }
           playerWalletUnsubscribe = onSnapshot(playerRef, snap => {
             if (!snap.exists()) return;
@@ -5577,8 +5677,26 @@
         throw new Error('Could not allocate a unique Profile ID. Please try again.');
       }
 
+      async function getAccountBalance(profileId) {
+        const playerRef = doc(db, 'players', String(profileId));
+        const playerSnap = await getDoc(playerRef);
+        if (playerSnap.exists()) {
+          const remote = Number(playerSnap.data()?.balance);
+          if (Number.isFinite(remote)) return remote;
+        }
+        try {
+          const cached = JSON.parse(localStorage.getItem('smbet_gw_user') || 'null');
+          if (cached && String(cached.id || cached.profileId) === String(profileId)) {
+            const local = Number(cached.balance);
+            if (Number.isFinite(local)) return local;
+          }
+        } catch (_) {}
+        return 0;
+      }
+
       async function finishSignIn(user) {
         const profileId = await getPublicProfileId(user.uid);
+        const walletBalance = await getAccountBalance(profileId);
         const account = {
           uid: user.uid,
           id: profileId,
@@ -5589,8 +5707,7 @@
           country: document.getElementById('reg-country')?.value || 'Sri Lanka',
           regDate: user.metadata?.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB'),
           currency: document.getElementById('reg-currency')?.value || 'LKR',
-          // Demo-only display balance. Never use browser storage as a real wallet.
-          balance: 0,
+          balance: walletBalance,
           authProvider: user.isAnonymous ? 'oneclick' : (user.providerData?.[0]?.providerId || 'firebase')
         };
         localStorage.setItem('smbet_gw_user', JSON.stringify(account));
@@ -5694,10 +5811,11 @@
         let profileId;
         try { profileId = await getPublicProfileId(user.uid); }
         catch (error) { console.error('Profile ID allocation failed:', error); return; }
+        const walletBalance = await getAccountBalance(profileId);
         const account = {
           uid: user.uid, id: profileId, profileId: profileId,
           email: user.email || '', phone: user.phoneNumber || '',
-          displayName: user.displayName || '', balance: 0,
+          displayName: user.displayName || '', balance: walletBalance,
           authProvider: user.isAnonymous ? 'oneclick' : (user.providerData?.[0]?.providerId || 'firebase')
         };
         localStorage.setItem('smbet_gw_user', JSON.stringify(account));
@@ -5719,10 +5837,11 @@
 
       async function enterAfterLogin(user) {
         const profileId = await getPublicProfileId(user.uid);
+        const walletBalance = await getAccountBalance(profileId);
         const account = {
           uid: user.uid, id: profileId, profileId,
           email: user.email || '', phone: user.phoneNumber || '',
-          displayName: user.displayName || '', balance: 0,
+          displayName: user.displayName || '', balance: walletBalance,
           authProvider: user.isAnonymous ? 'oneclick' : (user.providerData?.[0]?.providerId || 'firebase')
         };
         localStorage.setItem('smbet_gw_user', JSON.stringify(account));
