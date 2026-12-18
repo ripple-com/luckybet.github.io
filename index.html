@@ -5204,33 +5204,33 @@ body.dark-mode #screen-register input,body.dark-mode #screen-register select,bod
             document.getElementById('crash-tc-modal').classList.add('hidden');
         }
 
-        // ==================== FULL SCREEN AVIATOR ENGINE ====================
+        // ==================== OFFICIAL SPRIBE AVIATOR DEMO ====================
+        // Uses the demo launch URL supplied by the site owner.
+        // The launch URL contains a token; keep this file private and rotate the
+        // token with the provider if it has been shared publicly.
         function openAviatorGame() {
-            if (!currentUser) {
-                navigateTo('register');
-                return;
-            }
-            stopAviatorLoops();
+            const aviatorScreen = document.getElementById('screen-aviator');
+            aviatorScreen.innerHTML = `
+                <div class="w-full min-h-screen bg-black flex flex-col">
+                    <div class="h-12 shrink-0 flex items-center justify-between px-4 bg-[#111318] border-b border-white/10">
+                        <button type="button" onclick="exitAviatorToHome()"
+                            class="text-white text-sm font-bold flex items-center gap-2">
+                            <span aria-hidden="true">←</span><span>Back</span>
+                        </button>
+                        <span class="text-white font-extrabold">Aviator</span>
+                        <span class="w-10"></span>
+                    </div>
+                    <iframe
+                        title="Official SPRIBE Aviator Demo"
+                        src="https://aviator-demo.spribegaming.com/?currency=USD&operator=demo&jurisdiction=CW&lang=EN&return_url=https%3A%2F%2Fspribe.co%2Fgames&user=37430&token=KOoZOS6Nene9RHDvrC7F2oQf101OX2q0"
+                        class="w-full flex-1 border-0 bg-black"
+                        style="height: calc(100dvh - 48px); min-height: 500px"
+                        allow="autoplay; fullscreen; gamepad"
+                        allowfullscreen
+                        referrerpolicy="no-referrer">
+                    </iframe>
+                </div>`;
             navigateTo('aviator');
-            updateBalancesUI();
-
-            document.getElementById('aviator-splash-spribe').classList.remove('hidden');
-            document.getElementById('aviator-splash-connection').classList.add('hidden');
-            document.getElementById('aviator-active-ui').classList.add('hidden');
-            document.getElementById('aviator-dropdown-menu').classList.add('hidden');
-
-            setTimeout(() => {
-                if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
-                document.getElementById('aviator-splash-spribe').classList.add('hidden');
-                document.getElementById('aviator-splash-connection').classList.remove('hidden');
-
-                setTimeout(() => {
-                    if (document.getElementById('screen-aviator').classList.contains('hidden')) return;
-                    document.getElementById('aviator-splash-connection').classList.add('hidden');
-                    document.getElementById('aviator-active-ui').classList.remove('hidden');
-                    startAviatorFlightRound();
-                }, 700);
-            }, 950);
         }
 
         function exitAviatorToHome() {
