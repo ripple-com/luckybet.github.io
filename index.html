@@ -690,62 +690,133 @@ body.dark-mode #screen-register>.p-4,body.dark-mode #screen-login>.p-4,body.dark
 body.dark-mode #screen-register .grid.grid-cols-4 button,body.dark-mode #screen-login .grid.grid-cols-4 button{background:#18263a!important;color:#b8c7d9!important;border-color:#2a3a50!important}
 body.dark-mode #screen-register input,body.dark-mode #screen-register select,body.dark-mode #screen-login input,body.dark-mode #screen-withdraw #wd-amount,body.dark-mode #screen-withdraw #wd-city,body.dark-mode #screen-withdraw #wd-agent{background:#0d1727!important;color:#edf4ff!important;border-color:#2b3b51!important}
 
-/* ===== Responsive layout: phones, tablets, desktop and Android desktop-site mode ===== */
-*,*::before,*::after{box-sizing:border-box}
-html,body{width:100%;max-width:100%;overflow-x:hidden}
-img,video,canvas,iframe{max-width:100%}
-#screen-app{width:100%;max-width:1440px}
-#screen-app>.p-3\.5{width:100%;min-width:0}
-#main-header{width:100%;min-width:0}
-#main-bottom-nav{z-index:100;left:0;right:0}
-#screen-aviator iframe{display:block;width:100%;max-width:100%;border:0}
-@media (min-width:768px){
-  body{font-size:14px;padding-bottom:92px!important}
-  #screen-app{padding-left:0;padding-right:0}
-  #screen-app>.p-3\.5{padding-left:clamp(22px,3vw,46px)!important;padding-right:clamp(22px,3vw,46px)!important;gap:26px!important}
-  #screen-app>.sm-blue-dark:first-child{padding-left:clamp(22px,3vw,46px)!important;padding-right:clamp(22px,3vw,46px)!important}
-  #screen-app>.sm-blue-dark:first-child .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #screen-app .hide-scrollbar>div{flex:0 0 150px}
-  #screen-app .hide-scrollbar>div>div:first-child{height:130px!important}
-  #main-bottom-nav{
-    width:min(780px,calc(100% - 40px))!important;
-    left:50%!important;right:auto!important;transform:translateX(-50%);
-    border:1px solid #e4eaf0!important;border-bottom:0!important;
-    border-radius:18px 18px 0 0;
+
+/* ===== FULL RESPONSIVE LAYOUT: mobile, tablet, desktop + Android Desktop Site ===== */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+}
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, iframe { max-width: 100%; }
+#main-header { width: 100%; }
+#screen-app { width: 100%; min-width: 0; }
+#screen-app > div:first-child,
+#screen-app > div:nth-child(2) { width: 100%; min-width: 0; }
+#screen-app > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+#screen-app > div:nth-child(2) > * { min-width: 0; }
+#slots-block, #slots-block > div { min-width: 0; }
+#slots-block img { display: block; }
+#main-bottom-nav { z-index: 100; }
+#screen-aviator iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100dvh - 48px);
+  border: 0;
+  background: #000;
+}
+
+/* Phones */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  #screen-app > div:nth-child(2) { padding: 14px !important; }
+  #screen-app > div:nth-child(2) > div:first-child {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
-  #main-bottom-nav button{min-width:88px!important;padding:7px 16px!important}
-}
-@media (min-width:900px){
-  #screen-app>.p-3\.5{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.85fr);
-    align-items:start;column-gap:24px!important;row-gap:26px!important;
+  #screen-app > div:nth-child(2) > div:nth-child(2) {
+    width: 100%;
+    overflow: hidden;
   }
-  /* Keep the game shortcuts, filters and promo rows full width. */
-  #screen-app>.p-3\.5>:nth-child(1),
-  #screen-app>.p-3\.5>:nth-child(2),
-  #screen-app>.p-3\.5>:nth-child(3){grid-column:1/-1}
-  #screen-app>.p-3\.5>:nth-child(4),
-  #screen-app>.p-3\.5>:nth-child(5){min-width:0;align-self:start}
-  #screen-app>.p-3\.5>:nth-child(4) .flex.overflow-x-auto>div{width:100%;flex:1 1 0}
-  #screen-app>.p-3\.5>:nth-child(4) .flex.overflow-x-auto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  #screen-app #slots-block>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  #screen-app #slots-block>div.grid>div{min-width:0}
+  #slots-block > div.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #main-bottom-nav {
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: 100% !important; transform: none !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
 }
-@media (min-width:1400px){
-  #screen-app>.p-3\.5{padding-left:48px!important;padding-right:48px!important}
-  #screen-app #slots-block>div.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Tablets and Android Chrome "Desktop site" viewport (commonly ~980 CSS px) */
+@media (min-width: 768px) {
+  body { padding-bottom: 88px !important; }
+  #screen-app > div:first-child {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(18px, 2.5vw, 36px) !important;
+    padding-right: clamp(18px, 2.5vw, 36px) !important;
+  }
+  #screen-app > div:nth-child(2) {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 22px clamp(18px, 2.5vw, 36px) !important;
+    gap: 22px;
+  }
+  /* Keep both game navigation strips full width and scrollable. */
+  #screen-app > div:nth-child(2) > div:first-child,
+  #screen-app > div:nth-child(2) > div:nth-child(2),
+  #screen-app > div:nth-child(2) > div:nth-child(3) {
+    width: 100%;
+    min-width: 0;
+  }
+  /* Featured sports/crash area becomes a balanced two-column desktop row. */
+  #screen-app > div:nth-child(2) > div:nth-child(4) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .55fr);
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+  }
+  #screen-app > div:nth-child(2) > div:nth-child(4) > * { min-width: 0; }
+  #slots-block > div.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  #main-bottom-nav {
+    width: min(780px, calc(100% - 32px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    border: 1px solid #e4eaf0;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+  #main-bottom-nav button { min-width: 76px; }
 }
-@media (max-width:767px){
-  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
-  #screen-app{max-width:100%;margin:0}
-  #screen-app>.p-3\.5{display:flex;flex-direction:column;min-width:0}
-  #main-bottom-nav{width:100%!important;left:0!important;right:0!important;transform:none!important;
-    padding-bottom:calc(9px + env(safe-area-inset-bottom))!important}
-  #screen-app #slots-block>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Wide desktop monitors */
+@media (min-width: 1200px) {
+  #screen-app > div:nth-child(2) { gap: 26px; }
+  #screen-app > div:nth-child(2) > div:nth-child(4) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, .58fr);
+    gap: 20px;
+  }
+  #slots-block > div.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
-@media (max-width:380px){
-  #main-bottom-nav button{min-width:0!important;padding-left:4px!important;padding-right:4px!important}
-  #screen-app #slots-block>div.grid{gap:8px}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  #screen-app > div:nth-child(2) { padding: 10px !important; }
+  #slots-block > div.grid { gap: 8px; }
+  #main-bottom-nav { padding-left: 4px !important; padding-right: 4px !important; }
+  #main-bottom-nav button { min-width: 0; }
 }
 
 </style>
